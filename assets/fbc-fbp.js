@@ -100,6 +100,20 @@
     return tag(link + sep + params.join('&'));
   };
 
+  // First-party anonymous visitor id (2026-11-28, tracking spine). Random, 1 year,
+  // cookie + localStorage, SameSite=Lax. Sent as anon_id on diagnostic opt-in/submit.
+  function randomId() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID().replace(/-/g, '');
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
+  }
+  window.mpcAnonId = function () {
+    var id = getPersisted('mpc_anon');
+    if (!id || !/^[a-z0-9]{16,64}$/.test(id)) id = randomId();
+    setPersisted('mpc_anon', id, 365);
+    return id;
+  };
+  window.mpcAnonId();
+
   window.mpcNewEventId = function () {
     if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
     return 'evt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);

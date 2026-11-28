@@ -28,7 +28,17 @@
   var arrived = clean(param('src') || param('utm_source') || (param('adid') || param('fbclid') ? 'meta' : '') || ref);
   if (arrived) store(arrived);
 
+  // Organic post tag (2026-11-28): ?src=<ig|yt|li|fb>NNNN&cta=<slug> becomes <platform>.<post_id>.<cta>.
+  var organic = '';
+  var srcRaw = clean(param('src'));
+  var om = /^(ig|yt|li|fb)[0-9]{4}$/.exec(srcRaw);
+  if (om) {
+    var platforms = { ig: 'instagram', yt: 'youtube', li: 'linkedin', fb: 'facebook' };
+    organic = platforms[om[1]] + '.' + srcRaw + '.' + (clean(param('cta')) || 'link');
+  }
+
   window.mpcSourceTag = function () {
+    if (organic) return organic;
     var page = clean((window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')) || 'index';
     return 'website.' + page + '.' + (arrived || clean(stored()) || 'direct');
   };

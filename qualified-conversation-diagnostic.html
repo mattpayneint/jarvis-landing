@@ -680,7 +680,8 @@ fbq('track', 'PageView');
         practice_type: optinPracticeType,
         video_source: optinVideoSource,
         cta_position: optinCtaPosition,
-        meta_ad_id: optinAdId
+        meta_ad_id: optinAdId,
+        anon_id: (typeof window.mpcAnonId === "function" && window.mpcAnonId()) || ""
       })
     }).catch(function () {});
   }
@@ -980,6 +981,7 @@ fbq('track', 'PageView');
       video_source: optinVideoSource,
       cta_position: optinCtaPosition,
       meta_ad_id: optinAdId,
+      anon_id: (typeof window.mpcAnonId === "function" && window.mpcAnonId()) || "",
       cr_event_id: crEventId,
       fbp: fbpVal,
       fbc: fbcVal,

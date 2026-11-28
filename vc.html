@@ -35,6 +35,10 @@ fbq('track', 'PageView');
 </script>
 <script src="assets/fbc-fbp.js"></script>
 <script src="assets/cal-source.js"></script>
+<script>
+/* Schedule fires only when Calendly confirms a booking (calendly.event_scheduled), same eventID flow as the diagnostic page. */
+window.addEventListener('message',function(e){var d=e&&e.data;if(!d||typeof d.event!=='string'||d.event!=='calendly.event_scheduled')return;var a=document.querySelector('a[data-mpc-event-id]');if(typeof fbq==='function')fbq('track','Schedule',{},{eventID:a?a.dataset.mpcEventId:undefined});});
+</script>
 </head>
 <body class="video-page">
 
@@ -67,7 +71,7 @@ fbq('track', 'PageView');
   </ul>
 
   <div class="cta-row reveal">
-    <a class="btn-gold" href="https://calendly.com/matthewpayneconsulting/fund-manager-gp-strategy-call" onclick="typeof fbq==='function'&&fbq('track','Schedule',{},{eventID:this.dataset.mpcEventId});">Schedule A Call</a>
+    <a class="btn-gold" href="https://calendly.com/matthewpayneconsulting/fund-manager-gp-strategy-call">Schedule A Call</a>
     <div class="cta-note">20 minutes. No pitch, just a real conversation.</div>
   </div>
 
@@ -90,7 +94,7 @@ fbq('track', 'PageView');
 
   <section class="cta-final reveal">
     <p>Grab a time on my calendar. I read every one of these myself.</p>
-    <a class="btn-gold" href="https://calendly.com/matthewpayneconsulting/fund-manager-gp-strategy-call" onclick="typeof fbq==='function'&&fbq('track','Schedule',{},{eventID:this.dataset.mpcEventId});">Schedule A Call</a>
+    <a class="btn-gold" href="https://calendly.com/matthewpayneconsulting/fund-manager-gp-strategy-call">Schedule A Call</a>
   </section>
 
 </main>

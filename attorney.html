@@ -35,6 +35,10 @@ fbq('track', 'PageView');
 </script>
 <script src="assets/fbc-fbp.js"></script>
 <script src="assets/cal-source.js"></script>
+<script>
+/* Schedule fires only when Calendly confirms a booking (calendly.event_scheduled), same eventID flow as the diagnostic page. */
+window.addEventListener('message',function(e){var d=e&&e.data;if(!d||typeof d.event!=='string'||d.event!=='calendly.event_scheduled')return;var a=document.querySelector('a[data-mpc-event-id]');if(typeof fbq==='function')fbq('track','Schedule',{},{eventID:a?a.dataset.mpcEventId:undefined});});
+</script>
 </head>
 <body class="video-page">
 
