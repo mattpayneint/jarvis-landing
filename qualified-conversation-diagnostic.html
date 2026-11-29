@@ -373,6 +373,22 @@
   .rail figure::before { border: 1px solid var(--frame); }
   .hcard::before { border: 1px solid var(--frame); }
   .calendly-inline-widget { outline: 1px solid var(--frame); }
+  /* Post-booking thank-you panel (2026-11-29, Ruffino F46-F48): appended under the Calendly embed on calendly.event_scheduled. */
+  #booking-thanks { margin-top: 56px; padding: 40px 40px 36px; background: linear-gradient(180deg, var(--paper-deep), var(--paper-shade)); border-left: 2px solid var(--brass-soft); box-shadow: var(--shadow-lift); }
+  #booking-thanks .bt-title { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--ink); margin: 0 0 14px; }
+  #booking-thanks .bt-lede { font-family: var(--serif); font-size: 19px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 26px; max-width: 34em; }
+  #booking-thanks .bt-video { position: relative; margin: 0 0 30px; aspect-ratio: 9 / 16; max-width: 340px; background: var(--noir); outline: 1px solid rgba(194,164,104,.4); outline-offset: 8px; }
+  #booking-thanks .bt-video.wide { aspect-ratio: 16 / 9; max-width: none; }
+  #booking-thanks .bt-video video, #booking-thanks .bt-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  #booking-thanks .bt-list { list-style: none; margin: 0 0 26px; padding: 0; border-top: 1px solid var(--hairline-strong); }
+  #booking-thanks .bt-list li { font-family: var(--serif); font-size: 17px; line-height: 1.6; color: var(--ink); padding: 14px 0 14px 26px; border-bottom: 1px solid var(--hairline); position: relative; }
+  #booking-thanks .bt-list li::before { content: ""; position: absolute; left: 0; top: 26px; width: 12px; height: 1px; background: var(--brass); }
+  #booking-thanks .bt-inbox { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 8px; }
+  #booking-thanks .bt-faq { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--hairline-strong); }
+  #booking-thanks .bt-q { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--brass); margin: 22px 0 6px; }
+  #booking-thanks .bt-a { font-family: var(--serif); font-size: 16px; line-height: 1.65; color: var(--ink-soft); margin: 0; max-width: 36em; }
+  #booking-thanks .bt-sign { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); margin: 30px 0 0; }
+  @media (max-width: 700px) { #booking-thanks { margin-top: 40px; padding: 28px 22px 26px; } #booking-thanks .bt-title { font-size: 26px; } #booking-thanks .bt-lede { font-size: 17px; } #booking-thanks .bt-video { max-width: 100%; } }
 </style>
 
 
@@ -588,6 +604,10 @@ fbq('track', 'PageView');
 
 <script>
 (function () {
+  // POST-BOOKING THANK-YOU VIDEO (2026-11-29): set this to Matt's selfie video URL once it
+  // exists (direct .mp4/.webm/.mov file, or a YouTube/Vimeo/Loom embed URL). Empty string =
+  // the thank-you panel renders text only, with no player at all.
+  window.MPC_THANKYOU_VIDEO_URL = "";
   var PIXEL_ID = "1604378769784336";
   // Bot protection (Fix Pass 2, 2026-09-24): page-load timestamp for the minimum-time-
   // on-page check at submit -- this form takes real people well over 8 seconds to fill
@@ -763,6 +783,7 @@ fbq('track', 'PageView');
     if (!wrap || wrap.classList.contains("show")) return;
     var link = CALENDLY_LINKS[practiceType];
     if (!link) return;
+    bookedPracticeType = practiceType;
     if (!mpcBookingEventId && typeof window.mpcNewEventId === "function") mpcBookingEventId = window.mpcNewEventId();
     var embedUrl = buildCalendlyUrl(link, mpcBookingEventId);
     var nameEl = document.getElementById("name");
@@ -799,6 +820,55 @@ fbq('track', 'PageView');
   // whether to skip the post-report auto-scroll (don't scroll a visitor away from a
   // calendar they're actively using), and (2) fire the real Schedule pixel event only
   // once a booking is actually made, via Calendly's own postMessage protocol.
+  var bookedPracticeType = "";
+
+  // Post-booking thank-you panel (Matt, 2026-11-29; Ruffino F46-F48). Appended under the
+  // Calendly embed (Calendly keeps its own confirmation screen) once a booking is made.
+  // Purely additive: runs after the Schedule pixel call, never touches eventID or CAPI.
+  function thankYouVideoHtml(url) {
+    if (!url) return "";
+    var safe = String(url).replace(/"/g, "&quot;");
+    if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) {
+      return '<div class="bt-video"><video src="' + safe + '" controls playsinline preload="metadata"></video></div>';
+    }
+    if (/youtube\.com\/embed|player\.vimeo\.com|loom\.com\/embed/i.test(url)) {
+      return '<div class="bt-video wide"><iframe src="' + safe + '" title="A quick thank you from Matt" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    }
+    return "";
+  }
+  function renderThankYouPanel() {
+    var wrap = document.getElementById("booking-embed-wrap");
+    if (!wrap || document.getElementById("booking-thanks")) return;
+    var html = '<div class="cta-kicker">You\'re Booked</div>';
+    html += '<h2 class="bt-title">Thanks for grabbing a time.</h2>';
+    html += '<p class="bt-lede">Hey, it\'s Matt. I really appreciate you making the time, and I\'m looking forward to talking with you.</p>';
+    html += thankYouVideoHtml(window.MPC_THANKYOU_VIDEO_URL);
+    html += '<ul class="bt-list">';
+    html += '<li>It\'s 30 minutes, on Zoom or by phone, whichever is easier for you.</li>';
+    html += '<li>It\'s a straight conversation about your business and where your next clients come from. No pitch deck.</li>';
+    html += '<li>No pressure either way. If it isn\'t a fit, I\'ll just tell you.</li>';
+    html += '</ul>';
+    html += '<p class="bt-inbox">Check your inbox for the confirmation, and look for my reminder emails before the call. If it isn\'t there in a few minutes, check spam or promotions.</p>';
+    if (bookedPracticeType === "Advisor") {
+      html += '<div class="bt-faq"><div class="cta-kicker">A Few Honest Answers</div>';
+      html += '<p class="bt-q">What if compliance is a concern?</p>';
+      html += '<p class="bt-a">It should be, and I\'m glad you\'re thinking about it. Bring it up on the call. We\'ll talk through how your firm reviews and approves things, and nothing moves forward without your sign-off.</p>';
+      html += '<p class="bt-q">What if I\'ve tried agencies before?</p>';
+      html += '<p class="bt-a">A lot of the advisors I talk with have. Tell me what you tried and what didn\'t work. Honestly, that\'s usually the most useful part of the conversation.</p>';
+      html += '<p class="bt-q">What if my niche is different?</p>';
+      html += '<p class="bt-a">It probably is, and that\'s fine. The call is about your book of business and the HNW clients you want more of, not a template.</p>';
+      html += '</div>';
+    }
+    html += '<p class="bt-sign">Talk soon, Matt</p>';
+    var panel = document.createElement("div");
+    panel.id = "booking-thanks";
+    panel.innerHTML = html;
+    wrap.appendChild(panel);
+    setTimeout(function () {
+      try { panel.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) {}
+    }, 1200);
+  }
+
   var lastCalendlyInteractionAt = 0;
   function markCalendlyInteraction() { lastCalendlyInteractionAt = Date.now(); }
   function recentCalendlyInteraction() { return (Date.now() - lastCalendlyInteractionAt) < 20000; }
@@ -817,6 +887,9 @@ fbq('track', 'PageView');
     markCalendlyInteraction();
     if (evtName === "calendly.event_scheduled" && typeof fbq === "function") {
       fbq("track", "Schedule", {}, { eventID: mpcBookingEventId });
+    }
+    if (evtName === "calendly.event_scheduled") {
+      try { renderThankYouPanel(); } catch (err) {}
     }
   });
 
