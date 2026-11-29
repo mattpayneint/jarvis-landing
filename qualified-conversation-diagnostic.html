@@ -684,6 +684,7 @@ fbq('track', 'PageView');
         video_source: optinVideoSource,
         cta_position: optinCtaPosition,
         meta_ad_id: optinAdId,
+        source_tag: (typeof window.mpcCampaignTag === "function" && window.mpcCampaignTag()) || "",
         anon_id: (typeof window.mpcAnonId === "function" && window.mpcAnonId()) || ""
       })
     }).catch(function () {});
@@ -767,6 +768,9 @@ fbq('track', 'PageView');
     var nameEl = document.getElementById("name");
     var emailEl = document.getElementById("email");
     embedUrl = appendCalendlyPrefill(embedUrl, nameEl ? nameEl.value.trim() : "", emailEl ? emailEl.value.trim() : "");
+    // Source tag on the embed (2026-11-29): a visit that arrived with a campaign tag (e.g. keap.evergreen.slot10-tue) books under that tag, not as a generic website visit.
+    var campaignTagForEmbed = (typeof window.mpcCampaignTag === "function" && window.mpcCampaignTag()) || "";
+    if (campaignTagForEmbed && embedUrl.indexOf("utm_medium=") === -1) embedUrl += (embedUrl.indexOf("?") === -1 ? "?" : "&") + "utm_medium=" + encodeURIComponent(campaignTagForEmbed);
     // Schedule pixel event (Fix Pass 2, 2026-09-24): moved off embed-render -- it used to
     // fire here, which meant Ads Manager's "Schedule" count was really counting diagnostic
     // completions, not bookings (2026-09-24 attribution audit, item 19). Now fires only on
@@ -984,6 +988,7 @@ fbq('track', 'PageView');
       video_source: optinVideoSource,
       cta_position: optinCtaPosition,
       meta_ad_id: optinAdId,
+      source_tag: (typeof window.mpcCampaignTag === "function" && window.mpcCampaignTag()) || "",
       anon_id: (typeof window.mpcAnonId === "function" && window.mpcAnonId()) || "",
       cr_event_id: crEventId,
       fbp: fbpVal,

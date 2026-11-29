@@ -37,7 +37,26 @@
     organic = platforms[om[1]] + '.' + srcRaw + '.' + (clean(param('cta')) || 'link');
   }
 
+  // Email/nurture tag (2026-11-29): a link carrying ?utm_medium=<channel>.<campaign>.<detail> (e.g. keap.evergreen.slot10-tue)
+  // is kept for the whole visit so the form submission and the Calendly embed carry the same tag. The older Track 1/3 style
+  // ?src=keap-trackN-<step> maps to keap.trackN.<step>. Tracking only, nothing visible changes.
+  var campaignTag = '';
+  var umRaw = (param('utm_medium') || '').toLowerCase().replace(/[^a-z0-9_.-]+/g, '');
+  if (/^[a-z0-9_]+\.[a-z0-9_-]+\.[a-z0-9_-]+$/.test(umRaw)) {
+    campaignTag = umRaw.slice(0, 80);
+  } else {
+    var km = /^keap-(track[0-9])-([a-z0-9_]+)$/.exec(srcRaw);
+    if (km) campaignTag = 'keap.' + km[1] + '.' + km[2];
+  }
+  try {
+    if (campaignTag) window.sessionStorage.setItem('mpc_tag', campaignTag);
+    else campaignTag = window.sessionStorage.getItem('mpc_tag') || '';
+  } catch (e) {}
+
+  window.mpcCampaignTag = function () { return campaignTag || organic || ''; };
+
   window.mpcSourceTag = function () {
+    if (campaignTag) return campaignTag;
     if (organic) return organic;
     var page = clean((window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '')) || 'index';
     return 'website.' + page + '.' + (arrived || clean(stored()) || 'direct');
