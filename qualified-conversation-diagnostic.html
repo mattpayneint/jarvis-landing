@@ -657,6 +657,9 @@ fbq('track', 'PageView');
     var adPracticeField = document.getElementById("practice_type_field");
     if (adPracticeEl) adPracticeEl.value = "Advisor";
     if (adPracticeField) adPracticeField.style.display = "none";
+    // Ad leads book the 4-weekday-window copy of the Advisor event (Matt, 2026-11-29): a short
+    // window lifts show rate. Every other channel keeps the standard Advisor link above.
+    CALENDLY_LINKS["Advisor"] = "https://calendly.com/matthewpayneconsulting/advisor-ads-call";
   }
   var optinFired = false;
 
