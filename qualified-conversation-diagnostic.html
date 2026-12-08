@@ -446,7 +446,8 @@ fbq('track', 'PageView');
   <header class="hcard masthead">
     <div class="kicker">The Qualified Conversation Diagnostic</div>
     <h1 class="stagger">Find the Bottleneck in Your Conversations With High Net Worth Clients, and <em>Where to Look Next</em></h1>
-    <p class="lede reveal">A few minutes with last month's calendar gets you a written diagnostic: your bottleneck, and where the real room is.</p>
+    <p class="lede reveal" id="hero-lede">A few minutes with last month's calendar gets you a written diagnostic: your bottleneck, and where the real room is.</p>
+    <p id="short-start" style="display:none;margin:26px 0 4px;"><button type="button" class="primary" id="short-start-btn">Start: 4 Quick Questions</button></p>
     <div class="trustrow">
       <div class="tp"><picture><source type="image/avif" srcset="assets/qcd/matt-240.avif"><source type="image/webp" srcset="assets/qcd/matt-240.webp"><img src="assets/qcd/matt-240.jpg" alt="Matt Payne" width="240" height="332"></picture></div>
       <div>
@@ -514,7 +515,7 @@ fbq('track', 'PageView');
     </div></div>
   </section>
 
-  <section class="chapter light">
+  <section class="chapter light" id="sec-sources">
     <div class="room">
       <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-watch-600.avif 600w, assets/qcd/rail-watch-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-watch-600.webp 600w, assets/qcd/rail-watch-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-watch-900.jpg" srcset="assets/qcd/rail-watch-600.jpg 600w, assets/qcd/rail-watch-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap">03</span></figure></div>
       <div>
@@ -526,7 +527,7 @@ fbq('track', 'PageView');
     </div>
   </section>
 
-  <section class="chapter deep">
+  <section class="chapter deep" id="sec-best">
     <div class="room flip">
       <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-pen-600.avif 600w, assets/qcd/rail-pen-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-pen-600.webp 600w, assets/qcd/rail-pen-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-pen-900.jpg" srcset="assets/qcd/rail-pen-600.jpg 600w, assets/qcd/rail-pen-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap">04</span></figure></div>
       <div>
@@ -542,9 +543,9 @@ fbq('track', 'PageView');
 
   <section class="chapter light close">
     <div class="room">
-      <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-office-600.avif 600w, assets/qcd/rail-office-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-office-600.webp 600w, assets/qcd/rail-office-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-office-900.jpg" srcset="assets/qcd/rail-office-600.jpg 600w, assets/qcd/rail-office-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap">05</span></figure></div>
+      <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-office-600.avif 600w, assets/qcd/rail-office-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-office-600.webp 600w, assets/qcd/rail-office-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-office-900.jpg" srcset="assets/qcd/rail-office-600.jpg 600w, assets/qcd/rail-office-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap" id="obstacle-cap">05</span></figure></div>
       <div>
-        <div class="chead reveal"><span class="num">05</span><h2>The Obstacle</h2></div>
+        <div class="chead reveal"><span class="num" id="obstacle-num">05</span><h2>The Obstacle</h2></div>
         <div class="field reveal">
           <label for="obstacle">What's the single biggest thing getting in the way of more qualified conversations right now?</label>
           <textarea id="obstacle" name="biggest_obstacle" maxlength="400" required></textarea>
@@ -681,6 +682,40 @@ fbq('track', 'PageView');
     // window lifts show rate. Every other channel keeps the standard Advisor link above.
     CALENDLY_LINKS["Advisor"] = "https://calendly.com/matthewpayneconsulting/advisor-ads-call";
   }
+
+  // Short ad form (Matt, 2026-12-08): ad traffic gets name, email, the count and the one
+  // obstacle question, then the calendar. The Source Audit and Best Clients sections are
+  // hidden so nobody drops off before booking (Daniel Iles model: short application, then
+  // the call). ?short=1 forces it for testing; ?short=0 forces the full form.
+  var shortParam = optinParams.get("short");
+  window.MPC_SHORT_FORM = shortParam === "1" || (shortParam !== "0" && optinAdId !== "unknown");
+  if (window.MPC_SHORT_FORM) {
+    ["sec-sources", "sec-best"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+    var bcEl = document.getElementById("best-clients");
+    if (bcEl) bcEl.removeAttribute("required");
+    ["obstacle-num", "obstacle-cap"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = "03";
+    });
+    var sbEl = document.getElementById("submit-btn");
+    if (sbEl) sbEl.textContent = "Book My Call";
+    var ledeEl = document.getElementById("hero-lede");
+    if (ledeEl) ledeEl.textContent = "Four quick questions, then pick a time on my calendar. Takes about a minute, and you get a written diagnostic of where your next clients are hiding.";
+    var startWrap = document.getElementById("short-start");
+    var startBtn = document.getElementById("short-start-btn");
+    if (startWrap && startBtn) {
+      startWrap.style.display = "block";
+      startBtn.addEventListener("click", function () {
+        var nm = document.getElementById("name");
+        if (!nm) return;
+        nm.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () { try { nm.focus({ preventScroll: true }); } catch (e) { nm.focus(); } }, 450);
+      });
+    }
+  }
   var optinFired = false;
 
   function maybeFireOptin() {
@@ -799,9 +834,15 @@ fbq('track', 'PageView');
     // mpcBookingEventId is still threaded onto embedUrl above as utm_campaign, so the
     // server-side CAPI Schedule event (read back from tracking.utm_campaign) still dedups
     // against whichever eventID this browser event ends up using.
-    var html = '<div class="cta-kicker">One More Thing</div>';
-    html += '<p class="cta-invite">If you\'re serious about bringing in new clients right now, I\'d love to hop on a call and walk through this with you. Grab a time right here.</p>';
-    html += '<p class="cta-invite cta-invite-note">If you\'re still just exploring, that\'s completely fine. Keep this report, and when the timing\'s right, I\'ll be here.</p>';
+    var html;
+    if (window.MPC_SHORT_FORM) {
+      html = '<div class="cta-kicker">Last Step</div>';
+      html += '<p class="cta-invite">Pick a time that works for you below and you\'re all set. Your written diagnostic is on its way to your inbox.</p>';
+    } else {
+      html = '<div class="cta-kicker">One More Thing</div>';
+      html += '<p class="cta-invite">If you\'re serious about bringing in new clients right now, I\'d love to hop on a call and walk through this with you. Grab a time right here.</p>';
+      html += '<p class="cta-invite cta-invite-note">If you\'re still just exploring, that\'s completely fine. Keep this report, and when the timing\'s right, I\'ll be here.</p>';
+    }
     if (CAPITAL_RAISE_TYPES[practiceType]) {
       html += '<p class="cta-disclaimer">' + CAPITAL_RAISE_DISCLAIMER + '</p>';
     }
@@ -814,6 +855,9 @@ fbq('track', 'PageView');
         parentElement: document.getElementById("calendly-widget-target")
       });
     }
+    // Land the visitor on the calendar (2026-12-08): the form hides on submit, which on a
+    // phone can leave them staring at the footer with no idea where to go next.
+    setTimeout(function () { wrap.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   }
 
   // Calendly interaction tracking (Fix Pass 2, 2026-09-24): two purposes. (1) know
@@ -1011,7 +1055,9 @@ fbq('track', 'PageView');
     if (!email || email.indexOf("@") === -1) problems.push("Enter a valid email.");
     if (!practiceType) problems.push("Select which describes you.");
     if (qcRaw === "" || isNaN(qcRaw) || Number(qcRaw) < 0) problems.push("Enter how many qualified conversations you had in the last 30 days.");
-    if (!bestClients) problems.push("Tell us where your best clients actually came from.");
+    if (!bestClients && !window.MPC_SHORT_FORM) problems.push("Tell us where your best clients actually came from.");
+    // Backend requires best_client_source; the short ad form never asks it.
+    if (!bestClients && window.MPC_SHORT_FORM) bestClients = "Not asked (short ad form)";
     if (!obstacle) problems.push("Tell us the biggest obstacle in your way right now.");
 
     var sources = [];
@@ -1030,7 +1076,7 @@ fbq('track', 'PageView');
       });
       sources.push(entry);
     });
-    if (sources.length === 0) problems.push("Check at least one source you currently use.");
+    if (sources.length === 0 && !window.MPC_SHORT_FORM) problems.push("Check at least one source you currently use.");
 
     if (problems.length) { showErrors(problems); return; }
 
@@ -1124,6 +1170,7 @@ fbq('track', 'PageView');
       })
       .then(function (result) {
         processing.classList.remove("show");
+        if (!result.ok && window.MPC_SHORT_FORM) return;
         if (!result.ok) {
           form.style.display = "block";
           submitBtn.disabled = false;
@@ -1153,12 +1200,14 @@ fbq('track', 'PageView');
         // Conditional auto-scroll (Fix Pass 2, 2026-09-24): don't scroll a visitor away
         // from a Calendly widget they're actively using (focus/pointer over it, or a
         // calendly.* postMessage) in the last ~20s -- see recentCalendlyInteraction above.
-        if (!recentCalendlyInteraction()) {
+        // Short ad form: the call is the goal, never scroll them off the calendar.
+        if (!window.MPC_SHORT_FORM && !recentCalendlyInteraction()) {
           reportSection.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       })
       .catch(function () {
         processing.classList.remove("show");
+        if (window.MPC_SHORT_FORM) return;
         form.style.display = "block";
         submitBtn.disabled = false;
         statusEl.textContent = "Couldn't reach the server. Check your connection and try again.";
