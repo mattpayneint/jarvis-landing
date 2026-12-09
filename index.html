@@ -16,8 +16,8 @@
 <meta name="twitter:title" content="Matthew Payne Consulting: Advisors, Fund Managers, Attorneys">
 <meta name="twitter:description" content="High net worth client and investor growth for financial advisors, VC fund managers, and attorneys. Peer to peer, run by Jarvis. Based in Scottsdale, AZ.">
 <meta name="twitter:image" content="https://matthewpayneconsulting.com/assets/a15-995edf4641.jpg">
-<link rel="preload" as="image" href="assets/hero-far.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-mid.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-sky.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-skyline.webp" fetchpriority="high">
 <link rel="canonical" href="https://matthewpayneconsulting.com/">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4">
@@ -593,7 +593,11 @@
      so over-scan costs nothing and guarantees no bare edge when the planes separate */
   .hero-plane--far .hero-layer-img { width: 118%; height: 118%; }
   .hero-plane--mid { z-index: 1; }
-  .hero-plane--near { z-index: 2; }
+  .hero-plane--rays { z-index: 1; } .hero-plane--rays .hero-layer-img { mix-blend-mode: screen; }
+  .hero-plane--mid { z-index: 2; }
+  .hero-plane--near { z-index: 3; }
+  /* v6 (2026-12-09): water layer carries 20% extra height below so it can travel on scroll without exposing the hero bottom */
+  .hero-layer-img--water { top: calc(50% - 30.375vw); height: auto; transform: translateX(-50%); } /* centre-anchored on the skyline layer's geometry (half of 1.08vw*1350/2400), so the horizon lines up at every viewport shape */
   .hero-plane--frame { z-index: 4; }
   /* Ambient life: a slow push on the skyline only. transform-only, GPU-composited,
      and deliberately NOT on the far plane so the two drift apart a little as it breathes. */
@@ -603,6 +607,13 @@
     100% { transform: translate(-50%, -50%) scale(1.045); }
   }
   @media (max-width: 860px) { .hero-layer-img, .hero-plane--far .hero-layer-img { width: 132%; height: 132%; } }
+  /* v6 phone composition (2026-12-09): the skyline/rays/water layers are sized in vw and anchored to the hero bottom so the horizon
+     lines up across all three and the water always reaches the edge (a global `img[width]{height:auto}` rule outranks .hero-layer-img, so use higher specificity). */
+  @media (max-width: 860px) {
+    .hero .hero-plane--rays .hero-layer-img, .hero .hero-plane--mid .hero-layer-img, .hero .hero-plane--near .hero-layer-img { top: auto; left: 0; width: 260vw; height: auto; transform: translateX(-22%); animation: none; }
+    .hero .hero-plane--rays .hero-layer-img, .hero .hero-plane--mid .hero-layer-img { bottom: 29.25vw; }
+    .hero .hero-plane--near .hero-layer-img { bottom: 0; }
+  }
   @media (prefers-reduced-motion: reduce) { .hero-plane--mid .hero-layer-img { animation: none; } }
   /* Foreground frame (v4, kept): genuine open air on all sides, so there is an unambiguous
      near element for the eye to separate from the photograph.
@@ -613,8 +624,9 @@
   @media (max-width: 860px) { .hero-frame-corner { width: 44px; height: 44px; opacity: 0.5; } .hero-frame-corner.tl { top: 10%; left: 5%; } .hero-frame-corner.br { bottom: 8%; right: 5%; } }
   .hero-scrim { position: absolute; inset: 0; pointer-events: none; z-index: 3;
     background:
-      linear-gradient(90deg, rgba(11,11,13,0.88) 0%, rgba(11,11,13,0.5) 44%, rgba(11,11,13,0.08) 100%),
-      linear-gradient(0deg, rgba(11,11,13,0.9) 0%, rgba(11,11,13,0.26) 30%, rgba(11,11,13,0.06) 55%, rgba(11,11,13,0.46) 100%);
+      
+      linear-gradient(90deg, rgba(11,11,13,0.74) 0%, rgba(11,11,13,0.34) 40%, rgba(11,11,13,0) 66%),
+      linear-gradient(0deg, rgba(11,11,13,0.78) 0%, rgba(11,11,13,0.12) 26%, rgba(11,11,13,0) 50%, rgba(11,11,13,0.30) 100%);
   }
   .hero-content { position: relative; z-index: 5; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; max-width: 1200px; margin: 0 auto; padding: 0 44px 220px; box-sizing: border-box; }
   .hero .kicker { font-size: clamp(16px, 1.3vw, 21px); font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brass-soft); text-shadow: 0 2px 18px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 18px; margin-bottom: 42px; opacity: 0; animation: rise 1s var(--ease) 0.3s forwards; }
@@ -1557,15 +1569,10 @@
        harbour in front. All atmosphere is BAKED INTO the assets - there is not one
        runtime CSS filter here, which is what makes it composite smoothly. Each plane
        is driven by scroll AND pointer via #hero JS below. -->
-  <div class="hero-plane hero-plane--far" data-depth="-0.16" aria-hidden="true">
-    <img class="hero-layer-img" width="2400" height="1604" fetchpriority="high" decoding="async" src="assets/hero-far.webp" alt="" />
-  </div>
-  <div class="hero-plane hero-plane--mid" data-depth="0.34">
-    <img id="heroPhoto" class="hero-layer-img" width="3200" height="2139" fetchpriority="high" decoding="async" src="assets/hero-mid.webp" alt="Lower Manhattan skyline and harbor at daytime, One World Trade Center prominent" />
-  </div>
-  <div class="hero-plane hero-plane--near" data-depth="0.86" aria-hidden="true">
-    <img class="hero-layer-img" width="3200" height="2139" decoding="async" src="assets/hero-near.webp" alt="" />
-  </div>
+  <div class="hero-plane hero-plane--far" data-depth="-0.10" aria-hidden="true"><img class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-sky.webp" alt="" /></div>
+  <div class="hero-plane hero-plane--rays" data-depth="0.12" aria-hidden="true"><img class="hero-layer-img" width="2400" height="1350" decoding="async" src="assets/hero-v6-rays.webp" alt="" /></div>
+  <div class="hero-plane hero-plane--mid" data-depth="0.40"><img id="heroPhoto" class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-skyline.webp" alt="Lower Manhattan skyline and harbor at golden hour, One World Trade Center prominent" /></div>
+  <div class="hero-plane hero-plane--near" data-depth="0.95" aria-hidden="true"><img class="hero-layer-img hero-layer-img--water" width="2400" height="1620" decoding="async" src="assets/hero-v6-water.webp" alt="" /></div>
   <div class="hero-scrim"></div>
   <div class="hero-plane hero-plane--frame" data-depth="1.5" aria-hidden="true">
     <span class="hero-frame-corner tl"></span>
@@ -2371,7 +2378,7 @@
     var heroEl = document.getElementById('top');
     var heroPlanes = heroEl ? Array.prototype.slice.call(heroEl.querySelectorAll('[data-depth]')) : [];
     if (!reduce && heroPlanes.length) {
-      var SCROLL_RATE = 0.19, PX = 34, PY = 20, EASE = 0.085;
+      var SCROLL_RATE = 0.28, PX = 46, PY = 26, EASE = 0.085;
       var curX = 0, curY = 0, tgtX = 0, tgtY = 0, sY = 0, heroRunning = false, idle = 0, heroVisible = true;
 
       heroPlanes.forEach(function (el) { el._d = parseFloat(el.getAttribute('data-depth')) || 0; });
