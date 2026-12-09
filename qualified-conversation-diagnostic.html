@@ -745,6 +745,10 @@ fbq('track', 'PageView');
       nx.scrollIntoView({ behavior: "smooth", block: "center" });
       if (takeFocus && typeable[nx.id]) {
         try { nx.focus({ preventScroll: true }); } catch (e) { nx.focus(); }
+        // Autofill already filled the next one too (e.g. phone fills name + email at once)
+        if ((nx.id === "name" || nx.id === "email") && filled(nx)) {
+          setTimeout(function () { if (document.activeElement === nx && filled(nx)) advance(nx.id, true); }, 700);
+        }
       }
     }
     ["name", "email", "qc"].forEach(function (id) {
@@ -770,14 +774,25 @@ fbq('track', 'PageView');
     });
     var pt = document.getElementById("practice_type");
     if (pt) pt.addEventListener("change", function () { if (pt.value) advance("practice_type", true); });
-    var qcEl = document.getElementById("qc");
-    var qcTimer = null;
-    if (qcEl) qcEl.addEventListener("input", function () {
-      clearTimeout(qcTimer);
-      if (!filled(qcEl)) return;
-      qcTimer = setTimeout(function () {
-        if (document.activeElement === qcEl && filled(qcEl)) advance("qc", true);
-      }, 1300);
+    // Pause-to-advance: once a field holds a complete answer and they stop typing, move on.
+    var pauseMs = { name: 1500, email: 1300, qc: 1200 };
+    Object.keys(pauseMs).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var t = null;
+      var ready = function () {
+        if (!filled(el)) return false;
+        if (id === "name") return String(el.value).trim().length >= 2;
+        return true;
+      };
+      el.addEventListener("input", function () {
+        clearTimeout(t);
+        if (!ready()) return;
+        t = setTimeout(function () {
+          if (document.activeElement === el && ready()) advance(id, true);
+        }, pauseMs[id]);
+      });
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") clearTimeout(t); });
     });
   })();
   var optinFired = false;
