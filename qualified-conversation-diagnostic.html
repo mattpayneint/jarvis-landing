@@ -715,6 +715,71 @@ fbq('track', 'PageView');
       });
     }
   }
+
+  // Auto-advance (Matt, 2026-12-08): when a question is answered the page glides to the
+  // next one, so phone users never wonder where to go. Enter / "Next" on the keyboard moves
+  // focus forward; leaving a filled field, picking from the dropdown, or pausing after the
+  // count scrolls the next question into view. Hidden steps are skipped automatically.
+  (function () {
+    var chain = ["name", "email", "practice_type", "qc", "sources", "best-clients", "obstacle", "submit-btn"];
+    var typeable = { name: 1, email: 1, qc: 1, "best-clients": 1, obstacle: 1 };
+    function shown(el) { return el && el.offsetParent !== null; }
+    function nextAfter(id) {
+      for (var j = chain.indexOf(id) + 1; j < chain.length; j++) {
+        var el = document.getElementById(chain[j]);
+        if (shown(el)) return el;
+      }
+      return null;
+    }
+    function filled(el) {
+      var v = String(el.value || "").trim();
+      if (!v) return false;
+      if (el.type === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if (el.id === "qc") return /^\d+$/.test(v);
+      return true;
+    }
+    function inChain(el) { return el && chain.indexOf(el.id) !== -1 && el.id !== "submit-btn"; }
+    function advance(fromId, takeFocus) {
+      var nx = nextAfter(fromId);
+      if (!nx) return;
+      nx.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (takeFocus && typeable[nx.id]) {
+        try { nx.focus({ preventScroll: true }); } catch (e) { nx.focus(); }
+      }
+    }
+    ["name", "email", "qc"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("enterkeyhint", "next");
+      el.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        if (filled(el)) advance(id, true);
+      });
+    });
+    ["name", "email", "qc", "obstacle", "best-clients"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", function () {
+        if (!filled(el)) return;
+        setTimeout(function () {
+          if (inChain(document.activeElement)) return; // they already tapped the next field
+          advance(id, false);
+        }, 80);
+      });
+    });
+    var pt = document.getElementById("practice_type");
+    if (pt) pt.addEventListener("change", function () { if (pt.value) advance("practice_type", true); });
+    var qcEl = document.getElementById("qc");
+    var qcTimer = null;
+    if (qcEl) qcEl.addEventListener("input", function () {
+      clearTimeout(qcTimer);
+      if (!filled(qcEl)) return;
+      qcTimer = setTimeout(function () {
+        if (document.activeElement === qcEl && filled(qcEl)) advance("qc", true);
+      }, 1300);
+    });
+  })();
   var optinFired = false;
 
   function maybeFireOptin() {
