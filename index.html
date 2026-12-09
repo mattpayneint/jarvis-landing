@@ -16,8 +16,10 @@
 <meta name="twitter:title" content="Matthew Payne Consulting: Advisors, Fund Managers, Attorneys">
 <meta name="twitter:description" content="High net worth client and investor growth for financial advisors, VC fund managers, and attorneys. Peer to peer, run by Jarvis. Based in Scottsdale, AZ.">
 <meta name="twitter:image" content="https://matthewpayneconsulting.com/assets/a15-995edf4641.jpg">
-<link rel="preload" as="image" href="assets/hero-v6-sky.webp" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-v6-skyline.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-sky.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-skyline.webp" media="(min-width: 861px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-sky-m.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero-v6-skyline-m.webp" media="(max-width: 860px)" fetchpriority="high">
 <link rel="canonical" href="https://matthewpayneconsulting.com/">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4">
@@ -628,6 +630,11 @@
       linear-gradient(90deg, rgba(11,11,13,0.74) 0%, rgba(11,11,13,0.34) 40%, rgba(11,11,13,0) 66%),
       linear-gradient(0deg, rgba(11,11,13,0.78) 0%, rgba(11,11,13,0.12) 26%, rgba(11,11,13,0) 50%, rgba(11,11,13,0.30) 100%);
   }
+  /* v6 phone: a touch more shade behind the kicker/headline so gold type holds against the golden sky */
+  @media (max-width: 860px) { .hero-scrim { background:
+      linear-gradient(180deg, rgba(11,11,13,0.55) 0%, rgba(11,11,13,0.28) 34%, rgba(11,11,13,0) 58%),
+      linear-gradient(90deg, rgba(11,11,13,0.74) 0%, rgba(11,11,13,0.34) 40%, rgba(11,11,13,0) 66%),
+      linear-gradient(0deg, rgba(11,11,13,0.78) 0%, rgba(11,11,13,0.12) 26%, rgba(11,11,13,0) 50%, rgba(11,11,13,0.30) 100%); } }
   .hero-content { position: relative; z-index: 5; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; max-width: 1200px; margin: 0 auto; padding: 0 44px 220px; box-sizing: border-box; }
   .hero .kicker { font-size: clamp(16px, 1.3vw, 21px); font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brass-soft); text-shadow: 0 2px 18px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 18px; margin-bottom: 42px; opacity: 0; animation: rise 1s var(--ease) 0.3s forwards; }
   .hero .kicker::before { content: ""; height: 2px; width: 64px; background: linear-gradient(90deg, var(--brass), var(--brass-soft)); flex: none; }
@@ -1533,7 +1540,7 @@
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <img width="1920" height="1280" class="mm-bg" src="assets/a46-6c539cdf5a.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+  <img width="1920" height="1280" class="mm-bg" src="assets/mm-bg-1400.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
   <div class="mm-vign" aria-hidden="true"></div>
   <div class="mm-inner">
     <div class="mm-top">
@@ -1569,10 +1576,10 @@
        harbour in front. All atmosphere is BAKED INTO the assets - there is not one
        runtime CSS filter here, which is what makes it composite smoothly. Each plane
        is driven by scroll AND pointer via #hero JS below. -->
-  <div class="hero-plane hero-plane--far" data-depth="-0.10" aria-hidden="true"><img class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-sky.webp" alt="" /></div>
-  <div class="hero-plane hero-plane--rays" data-depth="0.12" aria-hidden="true"><img class="hero-layer-img" width="2400" height="1350" decoding="async" src="assets/hero-v6-rays.webp" alt="" /></div>
-  <div class="hero-plane hero-plane--mid" data-depth="0.40"><img id="heroPhoto" class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-skyline.webp" alt="Lower Manhattan skyline and harbor at golden hour, One World Trade Center prominent" /></div>
-  <div class="hero-plane hero-plane--near" data-depth="0.95" aria-hidden="true"><img class="hero-layer-img hero-layer-img--water" width="2400" height="1620" decoding="async" src="assets/hero-v6-water.webp" alt="" /></div>
+  <div class="hero-plane hero-plane--far" data-depth="-0.10" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-sky-m.webp"><img class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-sky.webp" alt="" /></picture></div>
+  <div class="hero-plane hero-plane--rays" data-depth="0.12" aria-hidden="true"><img class="hero-layer-img" width="1200" height="675" decoding="async" src="assets/hero-v6-rays-1200.webp" alt="" /></div>
+  <div class="hero-plane hero-plane--mid" data-depth="0.40"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-skyline-m.webp"><img id="heroPhoto" class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-skyline.webp" alt="Lower Manhattan skyline and harbor at golden hour, One World Trade Center prominent" /></picture></div>
+  <div class="hero-plane hero-plane--near" data-depth="0.95" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-water-m.webp"><img class="hero-layer-img hero-layer-img--water" width="2400" height="1620" fetchpriority="high" decoding="async" src="assets/hero-v6-water.webp" alt="" /></picture></div>
   <div class="hero-scrim"></div>
   <div class="hero-plane hero-plane--frame" data-depth="1.5" aria-hidden="true">
     <span class="hero-frame-corner tl"></span>
