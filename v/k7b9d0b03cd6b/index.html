@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Voice note from Matt</title>
+<meta property="og:title" content="Voice note from Matt">
+<meta property="og:image" content="https://matthewpayneconsulting.com/v/face.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:100%;max-width:380px}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 10px 4px}
+.who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.who b{font-size:15px;font-weight:600;display:block}
+.who span{font-size:13px;color:#8a8a8e}
+.note{display:flex;align-items:center;gap:12px;background:#f0f0f2;border-radius:22px;padding:14px 16px}
+button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#111;display:flex;align-items:center;justify-content:center;cursor:pointer}
+button svg{width:18px;height:18px;fill:#fff}
+.wave{flex:1;display:flex;align-items:center;justify-content:space-between;height:36px;cursor:pointer;min-width:0}
+.wave i{width:3px;border-radius:2px;background:#c3c3c8}
+.wave i.on{background:#111}
+time{font-size:13px;color:#6e6e73;font-variant-numeric:tabular-nums}
+</style></head><body>
+<main>
+<div class="who"><img src="../face.jpg" alt=""><div><b>Matt Payne</b><span>Voice note for you</span></div></div>
+<div class="note">
+<button id="b" aria-label="Play voice note"><svg viewBox="0 0 24 24"><path id="p" d="M7 4v16l13-8z"/></svg></button>
+<div class="wave" id="w"><i style="height:31px"></i><i style="height:14px"></i><i style="height:14px"></i><i style="height:8px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:11px"></i><i style="height:5px"></i><i style="height:19px"></i><i style="height:17px"></i><i style="height:11px"></i><i style="height:13px"></i><i style="height:14px"></i><i style="height:13px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:10px"></i><i style="height:6px"></i><i style="height:30px"></i><i style="height:21px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:10px"></i><i style="height:9px"></i><i style="height:9px"></i><i style="height:10px"></i><i style="height:11px"></i><i style="height:13px"></i><i style="height:13px"></i><i style="height:13px"></i><i style="height:22px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:16px"></i><i style="height:16px"></i><i style="height:15px"></i><i style="height:13px"></i><i style="height:5px"></i><i style="height:6px"></i></div>
+<time id="t">0:59</time>
+</div>
+</main>
+<audio id="a" src="note.mp3" preload="metadata"></audio>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('b'),w=document.getElementById('w'),p=document.getElementById('p'),t=document.getElementById('t'),bars=[...w.children];
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+b.onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>p.setAttribute('d','M6 4h4v16H6zm8 0h4v16h-4z');
+a.onpause=()=>p.setAttribute('d','M7 4v16l13-8z');
+a.ontimeupdate=()=>{const x=a.currentTime/a.duration||0;bars.forEach((e,i)=>e.classList.toggle('on',i<x*bars.length));t.textContent=f(a.currentTime||a.duration)};
+a.onended=()=>{a.currentTime=0;t.textContent=f(a.duration)};
+w.onclick=e=>{const r=w.getBoundingClientRect();if(a.duration){a.currentTime=(e.clientX-r.left)/r.width*a.duration;a.play()}};
+</script></body></html>
