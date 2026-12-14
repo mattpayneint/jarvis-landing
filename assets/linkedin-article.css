@@ -1,0 +1,257 @@
+/* STAGING ONLY. LinkedIn companion articles (2026-12-13).
+   Loads after assets/style.css + assets/article.css (the AEO article family) and switches
+   that family to the Daylight look of Nora's post cards (research/linkedin-organic/visuals/html/li.css):
+   ivory sheet, Playfair headline with one gold italic word, Jost body, soft warm shadows.
+   Mobile first, per jarvis/ARTICLE-FORMAT-DOCTRINE.md: 18px+ body on phones, 14px floor everywhere,
+   44px tap targets on every non-inline control, no motion on text. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap');
+
+body.li-article {
+  --bg: #F3EEE4;
+  --bg-soft: #F8F4EC;
+  --ivory: #FFFDF8;
+  --ink: #1C1712;
+  --ink-soft: #3E362C;
+  --ink-mute: #6B6052;
+  --gold: #8C6A2F;          /* text/link gold, 5:1 on ivory */
+  --gold-bright: #B08C50;   /* decorative gold (rules, accent word) */
+  --hairline: rgba(176,140,80,0.26);
+  --shadow-md: 0 1px 2px rgba(60,40,15,.06), 0 10px 24px rgba(60,40,15,.09);
+  --shadow-sheet: 0 1px 2px rgba(60,40,15,.05), 0 18px 44px rgba(60,40,15,.09), 0 50px 100px rgba(60,40,15,.07);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Jost', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+}
+
+.stage-banner {
+  background: #2A2219;
+  color: #F3E9D2;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 10px 16px;
+  line-height: 1.4;
+}
+.stage-token {
+  display: inline-block;
+  border: 1px dashed #B0412E;
+  color: #9A3523;
+  background: #FFF3EE;
+  padding: 0 6px;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+/* Header bar: same slim conv bar as the article template, on ivory */
+body.li-article header.site.conv { border-bottom: 1px solid var(--hairline); }
+body.li-article header.site.conv .mark { color: var(--ink); display: inline-block; padding: 10px 0; line-height: 24px; }
+body.li-article header.site .mark span { color: var(--gold); }
+body.li-article .conv-trust { color: var(--ink-mute); font-size: 14px; letter-spacing: 0.14em; }
+
+/* The ivory sheet */
+body.li-article .wrap.li-sheet {
+  max-width: 780px;
+  background: var(--ivory);
+  margin: 0 auto;
+  padding: 8px 22px 40px;
+}
+@media (min-width: 840px) {
+  body.li-article .wrap.li-sheet {
+    margin: 40px auto 56px;
+    padding: 24px 64px 56px;
+    border-radius: 18px;
+    border: 1px solid rgba(176,140,80,0.14);
+    box-shadow: var(--shadow-sheet);
+  }
+}
+
+/* Hero text */
+.li-article .article-hero { padding: 28px 0 0; text-align: left; }
+.li-article .eyebrow {
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.li-article .eyebrow::before, .li-article .eyebrow::after { display: none; }
+.li-article .article-hero h1 {
+  font-size: clamp(2rem, 7.6vw, 3rem);
+  line-height: 1.16;
+  color: var(--ink);
+  text-align: left;
+  margin-bottom: 14px;
+}
+.li-article h1 em.accent {
+  font-style: italic;
+  color: var(--gold-bright);
+  background: linear-gradient(100deg,#7a5a26 0%,#b48a45 30%,#c9a35c 48%,#a37a37 66%,#6f5122 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.06em;
+}
+.li-article .article-hero .sub {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 6px 0 0;
+  max-width: none;
+  text-align: left;
+}
+.li-article .byline {
+  margin-top: 14px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--ink-mute);
+}
+
+/* Hero card image */
+.li-hero { margin: 28px auto 8px; max-width: 460px; }
+.li-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-soft);
+}
+
+/* Short answer box */
+.li-article .tldr {
+  margin: 32px 0 8px;
+  padding: 22px 22px 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: var(--shadow-md);
+}
+.li-article .article .tldr h2 {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 10px;
+}
+.li-article .tldr p { color: var(--ink); }
+
+/* Prose: 18.5px on phones, 20px on desktop */
+.li-article .article p {
+  font-size: 18.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+.li-article .article h2 {
+  font-size: clamp(1.5rem, 5.6vw, 1.85rem);
+  margin: 44px 0 14px;
+  color: var(--ink);
+  text-align: left;
+}
+.li-article .body-sec:first-of-type h2 { margin-top: 36px; }
+.li-article .article p strong { color: var(--ink); font-weight: 500; }
+.li-article .article a {
+  color: var(--gold);
+  text-decoration-color: rgba(140,106,47,0.45);
+}
+.li-article .article a:hover { text-decoration-color: var(--gold); }
+
+@media (min-width: 840px) {
+  .li-article .article p { font-size: 20px; }
+  .li-article .tldr { padding: 26px 30px 10px; }
+}
+
+/* Invite (2026-12-13): Priya's soft invite + one quiet gold button. No label, no full-width slab.
+   Same gold as the site's .btn-gold, smaller and calmer; 48px tall (44px tap-target floor). */
+.li-invite {
+  margin: 40px 0 8px;
+  padding: 28px 0 4px;
+  border-top: 1px solid var(--hairline);
+}
+.li-article .article .li-invite p { color: var(--ink); }
+.li-article .article a.btn-gold.li-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 30px;
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  border-radius: 3px;
+  color: #FFFFFF;
+  text-decoration: none;
+  text-shadow: 0 1px 1px rgba(60,40,10,0.25);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 4px 14px rgba(140,106,47,0.18);
+}
+.li-article .article a.btn-gold.li-book:hover { transform: translateY(-1px); }
+.li-article .article a.btn-gold.li-book:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Sources */
+.li-sources { margin-top: 44px; }
+.li-article .li-sources h2 {
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+.li-sources ul { list-style: none; margin: 0; padding: 0; }
+.li-sources li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+  overflow-wrap: anywhere;
+}
+.li-sources li:last-child { border-bottom: none; }
+
+/* Footer links: one per line, 44px rows */
+.li-article .foot-links {
+  margin: 40px 0 0;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+}
+.li-article .foot-links a {
+  color: var(--gold);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+body.li-article footer.site {
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-mute);
+  padding: 22px 16px 34px;
+}
+
+/* Staging index grid */
+.li-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin: 30px 0 10px; }
+@media (min-width: 640px) { .li-grid { grid-template-columns: 1fr 1fr; } }
+.li-card {
+  display: block;
+  text-decoration: none !important;
+  background: var(--bg-soft);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 14px 14px 18px;
+  box-shadow: var(--shadow-md);
+}
+.li-card img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.li-card-meta { display: block; margin-top: 12px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.li-card-title { display: block; margin-top: 6px; font-family: 'Playfair Display', Georgia, serif; font-size: 21px; line-height: 1.3; color: var(--ink); }
+.li-card-title em.accent { font-style: italic; color: var(--gold-bright); }
+
+/* rev 7 (story format): no short-answer box, so the story opens right under the hero. */
+.li-hero + .body-sec { margin-top: 34px; }
+@media (min-width: 840px) { .li-hero + .body-sec { margin-top: 44px; } }
