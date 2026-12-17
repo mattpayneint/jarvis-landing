@@ -1630,6 +1630,16 @@
 /* v8: keep light overlays off the headline so the black stays deep */
 .sunhaze,.sunwash,.sunrays,.goldlight,.goldbloom,.flare,#heroStage .hz{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 70%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 70%)}
 @media (max-width:860px){.sunhaze,.sunwash,.sunrays,.goldlight,.goldbloom,.flare,#heroStage .hz{-webkit-mask-image:none;mask-image:none}}
+
+/* v9 perf/stability: no blend-mode or masks on moving layers, no filter/anim on headline */
+.hero-dim{mix-blend-mode:normal!important;background:rgba(22,20,30,.17)!important}
+.sunrays,#heroStage .hz{-webkit-mask-image:none!important;mask-image:none!important}
+#heroTitle3d{filter:none!important;animation:rise 1.4s var(--ease) .5s forwards!important;will-change:auto}
+#heroStage .pl,#heroStage{backface-visibility:hidden}
+
+/* v10: fewer full-screen blended layers (GPU shimmer): keep sunrays + sunwash, drop the redundant ones, stop goldlight breathing */
+.flare,.sunhaze,.goldbloom{display:none!important}
+.goldlight{animation:none!important}
 </style>
 
 <nav id="nav">
