@@ -9,7 +9,7 @@
   'use strict';
   var hero = document.getElementById('top');
   var img = document.getElementById('heroPhoto');
-  if (!hero || !img) return;
+  if (!hero) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
   var isPhone = window.matchMedia('(max-width: 860px)').matches;
@@ -214,7 +214,7 @@
     });
   }
 
-  initGL();
+  if (img) initGL();
   initMotes();
   kick();
 })();
