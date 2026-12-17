@@ -16,10 +16,16 @@
 <meta name="twitter:title" content="Matthew Payne Consulting: Advisors, Fund Managers, Attorneys">
 <meta name="twitter:description" content="High net worth client and investor growth for financial advisors, VC fund managers, and attorneys. Peer to peer, run by Jarvis. Based in Scottsdale, AZ.">
 <meta name="twitter:image" content="https://matthewpayneconsulting.com/assets/a15-995edf4641.jpg">
-<link rel="preload" as="image" href="assets/hero-v6-sky.webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-v6-skyline.webp" media="(min-width: 861px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-v6-sky-m.webp" media="(max-width: 860px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-v6-skyline-m.webp" media="(max-width: 860px)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" imagesrcset="assets/l6-sky-1920.webp 1920w, assets/l6-sky-2880.webp 2880w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="assets/l6-sky-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" imagesrcset="assets/l6-far-1920.webp 1920w, assets/l6-far-2880.webp 2880w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="assets/l6-far-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" imagesrcset="assets/l6-mid-1920.webp 1920w, assets/l6-mid-2880.webp 2880w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="assets/l6-mid-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" imagesrcset="assets/l6-near-1920.webp 1920w, assets/l6-near-2880.webp 2880w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="assets/l6-near-m.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 861px)" imagesrcset="assets/l6-water-1920.webp 1920w, assets/l6-water-2880.webp 2880w" imagesizes="112vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 860px)" href="assets/l6-water-m.webp" fetchpriority="high">
 <link rel="canonical" href="https://matthewpayneconsulting.com/">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=4">
@@ -386,6 +392,48 @@
 }
 </script>
 <script src="assets/cal-source.js"></script>
+<style id="hero-london">
+/* London hero (live 2026-12-17). Still at rest; layers only move with pointer or scroll. */
+#heroStage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#heroStage .pl{position:absolute;inset:0}
+#heroStage .pl img{position:absolute;bottom:-3%;left:50%;width:max(112%,200vh);max-width:none;height:auto;transform:translateX(-47%);display:block}
+.texttint{position:absolute;inset:0;background:radial-gradient(ellipse 50% 62% at 27% 47%,rgba(8,14,30,.56) 0%,rgba(8,14,30,.47) 45%,rgba(8,14,30,.22) 75%,rgba(8,14,30,0) 100%)}
+.sunrays{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5;background:url(assets/l6-rays.webp) center/100% 100% no-repeat}
+.hero-dim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(14,18,30,.08) 0,rgba(14,18,30,.08) 58%,rgba(6,10,20,.46) 78%,rgba(4,7,16,.62) 100%)}
+.hero .hero-scrim{background:linear-gradient(180deg,rgba(34,22,6,.24) 0%,rgba(34,22,6,0) 15%),linear-gradient(0deg,rgba(8,16,34,.62) 0%,rgba(8,16,34,.10) 30%,rgba(8,16,34,0) 46%)}
+#heroTitle3d{position:absolute;margin:0;font-family:inherit;font-weight:inherit;color:#fff;text-shadow:0 2px 14px rgba(5,10,24,.45);opacity:0;transform:translateY(.5em);animation:rise 1.4s var(--ease) .5s forwards}
+#heroTitle3d *{color:#fff!important}
+#heroTitle3d .h1-glow{display:none}
+@media (min-width:861px){.hero #heroH1,.hero #heroH1 *{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}}
+html body #top.hero .kicker{text-shadow:none}
+html body #top.hero .kicker span.foil{background-image:linear-gradient(135deg,#a8752a 0%,#e3b766 18%,#fbe2a6 32%,#c99644 46%,#f0cc82 62%,#fdeab8 74%,#d2a352 88%,#a8752a 100%);background-size:100% 100%;filter:drop-shadow(0 1px 3px rgba(8,16,36,.55))}
+.hero .sub{font-weight:500}
+.hero .sub .subtxt{color:#fff;font-weight:600;text-shadow:0 1px 10px rgba(10,14,22,.45)}
+.hero .hero-actions .btn{color:#1a1206;font-weight:700;border:1px solid #fff3d4;background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%);background-size:200% auto;box-shadow:0 0 0 1px rgba(94,68,32,.6),0 8px 26px rgba(20,12,2,.38),0 0 22px rgba(255,208,112,.45);text-shadow:0 1px 0 rgba(255,243,212,.6)}
+.hero .hero-actions .quiet-link{color:#fff8e6;font-weight:700;text-shadow:0 1px 2px rgba(12,8,2,.9),0 0 14px rgba(12,8,2,.7);border-bottom:1px solid rgba(232,195,131,.9);padding-bottom:4px;background:none;box-shadow:none}
+html body #top.hero .hero-jbadge{font-weight:700}
+html body #top.hero .hero-jbadge .jb-label,html body #top.hero .hero-jbadge .jb-sub{background-image:linear-gradient(135deg,#a8752a 0%,#e3b766 18%,#fbe2a6 32%,#c99644 46%,#f0cc82 62%,#fdeab8 74%,#d2a352 88%,#a8752a 100%);background-size:100% 100%;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none;filter:drop-shadow(0 0 5px rgba(12,6,0,.9)) drop-shadow(0 1px 2px rgba(12,6,0,.9))}
+html body #top.hero .hero-jbadge .jb-label{font-size:13px;font-weight:800}
+html body #top.hero .hero-jbadge .jb-sub{font-size:16px;font-weight:600}
+html body #top.hero .hero-jbadge .jb-core{filter:brightness(1.45) saturate(1.35) drop-shadow(0 0 12px rgba(255,214,120,.85))}
+html body #top.hero .hero-stats .n{background-image:linear-gradient(135deg,#a8752a 0%,#e3b766 18%,#fbe2a6 32%,#c99644 46%,#f0cc82 62%,#fdeab8 74%,#d2a352 88%,#a8752a 100%);background-size:100% 100%;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none;animation:none}
+html body #top.hero .hero-stats .n .plus{-webkit-text-fill-color:transparent}
+html body #top.hero .hero-stats .l{color:#fff3d0;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.mark{background:rgba(14,10,4,.82)!important;border:2px solid #e8c383!important;box-shadow:0 0 0 1px rgba(255,243,212,.35),0 0 22px rgba(255,208,112,.65),inset 0 0 12px rgba(255,208,112,.25)!important;color:transparent!important}
+.mark .foil,.mark{background-clip:padding-box}
+.mark .foil{background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%);-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 6px rgba(255,214,130,.7));font-weight:600}
+@media (max-width:860px){
+  #top.hero{background:#4f86c9}
+  #heroTitle3d{display:none}
+  #heroStage .pl img{bottom:-2%;width:235vw;transform:translateX(-56%)}
+  #heroStage .pl:first-child img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}
+  .texttint{background:linear-gradient(180deg,rgba(8,14,30,.30) 0%,rgba(8,14,30,.55) 18%,rgba(8,14,30,.45) 55%,rgba(8,14,30,0) 75%)}
+  .hero .hero-scrim{background:linear-gradient(180deg,rgba(8,18,40,.34) 0%,rgba(255,255,255,.10) 18%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 62%,rgba(8,16,34,.5) 100%)}
+  /* Safari paints a black box if these gold labels keep a drop-shadow filter */
+  html body #top.hero .hero-jbadge .jb-label,html body #top.hero .hero-jbadge .jb-sub{filter:none}
+  html body #top.hero .hero-content h1#heroH1,html body #top.hero .hero-content h1#heroH1 *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 12px rgba(5,10,24,.45)!important}
+}
+</style>
 </head>
 <body>
 <style>
@@ -646,7 +694,6 @@
   @keyframes herostatglow { from { opacity: 0; } to { opacity: 1; } }
   /* perf (2026-10-26): number glows don't run while the number is still hidden waiting for its
      constellation entrance (they were burning repaints on invisible text during the hero load) */
-  .stat-line .n.asm-target:not(.shown), .om-stat .n.asm-target:not(.shown) { animation-play-state: paused !important; }
   .hero h1 .w { display: inline-block; }
   @keyframes rise { to { opacity: 1; transform: none; } }
   .hero .sub { font-size: 1.1rem; color: rgba(242,237,225,0.75); max-width: 46ch; margin-top: 26px; opacity: 0; animation: rise 1s var(--ease) 1.3s forwards; }
@@ -664,10 +711,6 @@
   .jb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 50%; clip-path: circle(50% at 50% 50%); }
   @keyframes jbfly { 0% { opacity: 0; transform: translate(-54px, 30px) scale(0.88); filter: blur(10px); } 55% { opacity: 1; filter: blur(0); } 78% { transform: translate(2px, -2px) scale(1.03); } 100% { opacity: 1; transform: none; filter: none; } }
   @keyframes jbflash { 0%, 50% { box-shadow: 0 0 0 rgba(233,205,144,0); } 72% { box-shadow: 0 0 34px rgba(233,205,144,0.45), 0 0 10px rgba(233,205,144,0.3); } 100% { box-shadow: 0 0 18px rgba(233,205,144,0.16); } }
-  .asm { position: relative; }
-  .asm-stars { position: absolute; pointer-events: none; z-index: 2; }
-  .asm .asm-target { transition: opacity 0.9s var(--ease); }
-  .asm .asm-target:not(.shown) { opacity: 0 !important; }
   .hero-note { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(242,237,225,0.45); }
   .scroll-cue { position: absolute; bottom: 40px; left: 46px; z-index: 4; font-size: 10px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: rgba(242,237,225,0.6); display: flex; align-items: center; gap: 14px; }
   .scroll-cue::after { content: ""; width: 1px; height: 52px; background: linear-gradient(var(--brass-soft), transparent); animation: cuepulse 2.6s var(--ease) infinite; transform-origin: top; }
@@ -1571,15 +1614,17 @@
 <main>
 <!-- CHAPTER I — SKYLINE HERO (real photo: Lower Manhattan daytime, slow zoom + ambient drift, no video file) -->
 <div class="hero" id="top">
-  <!-- Depth stack v5 (2026-09-02). Three genuinely different photographic planes cut
-       from the same source at full resolution: hazy sky behind, sharp skyline, sharp
-       harbour in front. All atmosphere is BAKED INTO the assets - there is not one
-       runtime CSS filter here, which is what makes it composite smoothly. Each plane
-       is driven by scroll AND pointer via #hero JS below. -->
-  <div class="hero-plane hero-plane--far" data-depth="-0.10" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-sky-m.webp"><img class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-sky.webp" alt="" /></picture></div>
-  <div class="hero-plane hero-plane--rays" data-depth="0.12" aria-hidden="true"><img class="hero-layer-img" width="1200" height="675" decoding="async" src="assets/hero-v6-rays-1200.webp" alt="" /></div>
-  <div class="hero-plane hero-plane--mid" data-depth="0.40"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-skyline-m.webp"><img id="heroPhoto" class="hero-layer-img" width="2400" height="1350" fetchpriority="high" decoding="async" src="assets/hero-v6-skyline.webp" alt="Lower Manhattan skyline and harbor at golden hour, One World Trade Center prominent" /></picture></div>
-  <div class="hero-plane hero-plane--near" data-depth="0.95" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/hero-v6-water-m.webp"><img class="hero-layer-img hero-layer-img--water" width="2400" height="1620" fetchpriority="high" decoding="async" src="assets/hero-v6-water.webp" alt="" /></picture></div>
+  <div id="heroStage" aria-hidden="true">
+    <div class="pl" data-x="0" data-y="0"><picture><source media="(max-width: 860px)" srcset="assets/l6-sky-m.webp"><img decoding="async" width="2880" height="1620" src="assets/l6-sky-1920.webp" srcset="assets/l6-sky-1920.webp 1920w, assets/l6-sky-2880.webp 2880w" sizes="112vw" alt=""></picture></div>
+    <div class="pl" data-x="5" data-y="2"><picture><source media="(max-width: 860px)" srcset="assets/l6-far-m.webp"><img decoding="async" width="2880" height="1620" src="assets/l6-far-1920.webp" srcset="assets/l6-far-1920.webp 1920w, assets/l6-far-2880.webp 2880w" sizes="112vw" alt=""></picture></div>
+    <div class="pl" data-x="11" data-y="4"><picture><source media="(max-width: 860px)" srcset="assets/l6-mid-m.webp"><img decoding="async" width="2880" height="1620" src="assets/l6-mid-1920.webp" srcset="assets/l6-mid-1920.webp 1920w, assets/l6-mid-2880.webp 2880w" sizes="112vw" alt=""></picture></div>
+    <div class="pl" data-x="19" data-y="7"><picture><source media="(max-width: 860px)" srcset="assets/l6-near-m.webp"><img decoding="async" width="2880" height="1620" src="assets/l6-near-1920.webp" srcset="assets/l6-near-1920.webp 1920w, assets/l6-near-2880.webp 2880w" sizes="112vw" alt=""></picture></div>
+    <div class="pl" data-x="27" data-y="9"><picture><source media="(max-width: 860px)" srcset="assets/l6-water-m.webp"><img decoding="async" width="2880" height="1620" src="assets/l6-water-1920.webp" srcset="assets/l6-water-1920.webp 1920w, assets/l6-water-2880.webp 2880w" sizes="112vw" alt=""></picture></div>
+    <div class="pl" data-x="0" data-y="0"><div class="texttint"></div></div>
+    <div class="pl" data-x="0" data-y="0"><h2 id="heroTitle3d" aria-hidden="true"></h2></div>
+  </div>
+  <div class="sunrays" aria-hidden="true"></div>
+  <div class="hero-dim" aria-hidden="true"></div>
   <div class="hero-scrim"></div>
   <div class="hero-plane hero-plane--frame" data-depth="1.5" aria-hidden="true">
     <span class="hero-frame-corner tl"></span>
@@ -1588,7 +1633,7 @@
   <div class="hero-content">
     <div class="kicker"><span class="foil">Matthew Payne Consulting</span></div>
     <h1 id="heroH1">High Net Worth &amp; Ultra High Net Worth Client &amp; Investor Growth</h1>
-    <p class="sub">Twenty years helping finance and business professionals build practices around the clients and investors everyone else is chasing.</p>
+    <p class="sub"><span class="subtxt">Twenty years helping finance and business professionals build practices around the clients and investors everyone else is chasing.</span></p>
     <div class="hero-actions">
       <a class="btn" href="#contact">Schedule A Call</a>
       <a class="quiet-link" href="#capital">Raising capital?</a>
@@ -1610,8 +1655,8 @@
 <section class="cine capital" id="capital">
   <div class="bg zoom" data-plx="0.19">
     <video id="capitalVid" muted loop playsinline preload="none" poster="assets/a55-1e025406e4.jpg">
-      <source src="assets/a56-f304b2f8c3.mp4" type="video/mp4" media="(max-width: 860px)" />
-      <source src="assets/a54-6e00433020.mp4" type="video/mp4" />
+      <source src="assets/a56-web.mp4" type="video/mp4" media="(max-width: 860px)" />
+      <source src="assets/a54-web.mp4" type="video/mp4" />
     </video>
     <img width="1920" height="1080" class="fallback" loading="lazy" decoding="async" src="assets/a55-1e025406e4.jpg" alt="Aerial view of the Golden Gate Bridge silhouetted at sunrise" />
   </div>
@@ -1682,7 +1727,7 @@
         </div>
       </div>
       <div class="v-card">
-        <div class="img"><div class="v-zoom"><img width="1600" height="1068" loading="lazy" decoding="async" src="assets/a47-c8af4b7005.jpg" alt="Empire State Building at sunset over Manhattan" /></div></div>
+        <div class="img"><div class="v-zoom"><img width="1600" height="1068" loading="lazy" decoding="async" src="assets/a47-web.webp" alt="Empire State Building at sunset over Manhattan" /></div></div>
         <div class="body">
           <div class="k">Vertical · 02</div>
           <h3>VC &amp; Fund Managers</h3>
@@ -1943,7 +1988,7 @@
 
 <!-- CHAPTER IV — TOWERS statement + numbers -->
 <section class="cine towers">
-  <div class="bg zoom" data-plx="0.17"><img width="1800" height="1200" loading="lazy" decoding="async" src="assets/a09-da814c06d7.jpg" alt="Glass towers lit from within" /></div>
+  <div class="bg zoom" data-plx="0.17"><img width="1800" height="1200" loading="lazy" decoding="async" src="assets/a09-web.webp" alt="Glass towers lit from within" /></div>
   <div class="scrim"></div>
   <div class="content">
     <div class="wrap">
@@ -3722,7 +3767,7 @@
     var started = false, retries = 0;
     function begin() {
       if (started) return;
-      if (reduce) { started = true; housing.classList.add('assembled'); if (window.__jCoreStart) window.__jCoreStart(); return; }
+      if (true) { /* ash/sparkle entrance removed 2026-12-17 */ started = true; housing.classList.add('assembled'); if (window.__jCoreStart) window.__jCoreStart(); return; }
       if (!build()) {
         /* housing measured 0-width (can happen if layout/fonts hadn't settled
            yet) - retry a few times rather than silently giving up forever */
@@ -4175,129 +4220,6 @@
          out the rest of that phase to see continents again. */
       if ('IntersectionObserver' in window) { new IntersectionObserver(function (en) { var v = en[0].isIntersecting; if (v && !brun) { brun = true; blast = 0; borderIdx = 0; bphase = BPHASE_ORDER[0]; bphaseT = 0; bphaseW[0] = 0; bphaseW[1] = 0; bphaseW[2] = 1; requestAnimationFrame(bframe); } else if (!v) brun = false; }).observe(badge); }
     }
-    /* Signature motion: objects assemble from a scattered gold constellation, then crossfade into the real thing.
-       Numbers everywhere + the scheduler cards. One mechanic, used consistently. */
-    if (!('IntersectionObserver' in window)) return;
-    var GROUPS = [
-      { container: '.capital .cap-col', items: '.stat-line', delay: 0 },
-      { container: '.hero-stats .numbers', items: ':scope > div', delay: 900 },
-      { container: '.towers .numbers', items: ':scope > div', delay: 0 },
-      { container: '.om-stats', items: '.om-stat', delay: 0 },
-      { container: '.cal-grid', items: '.cal-opt', delay: 0, self: true, text: '.ck', outline: true, ink: true, burst: true, stagger: 340 },
-      { container: '.cineband .line', items: ':scope > p', delay: 0, self: true, text: ':self', words: true, fast: true },
-      { container: '.hero-content', items: '#heroH1', delay: 900, self: true, text: ':self', words: true, fast: true }
-    ];
-    function pageOff(el) { var x = 0, y = 0; while (el) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
-    function finalText(el) {
-      if (el.hasAttribute('data-count')) { var c = el.cloneNode(true), v = c.querySelector('.v'); if (v) v.textContent = parseInt(el.getAttribute('data-count'), 10).toLocaleString(); return c.textContent.replace(/\s+/g, ''); }
-      return el.textContent.replace(/\s+/g, ' ').trim();
-    }
-    GROUPS.forEach(function (spec) {
-      var container = document.querySelector(spec.container); if (!container) return;
-      var tsel = spec.text || '.n[data-count]';
-      var items = Array.prototype.slice.call(container.querySelectorAll(spec.items)).filter(function (it) { return tsel === ':self' || it.querySelector(tsel); });
-      function textEl(it) { return tsel === ':self' ? it : it.querySelector(tsel); }
-      if (!items.length) return;
-      container.classList.add('asm');
-      var COL = spec.ink ? '154,123,63' : G, COMP = spec.ink ? 'source-over' : 'lighter', AMUL = spec.ink ? 0.85 : 0.9, STAG = spec.stagger || 220;
-      var T_SHOW = spec.fast ? 1050 : 2000, T_FADE = spec.fast ? 1250 : 2300, T_FDUR = spec.fast ? 650 : 900, T_LINES = spec.fast ? 800 : 1500, KMUL = spec.fast ? 1.8 : 1;
-      var PADX = 30, PADY = 50, W = 0, H = 0, cv = null, ctx = null, groups = [], running = false, last = 0;
-      items.forEach(function (it) { (spec.self ? it : textEl(it)).classList.add('asm-target'); });
-      function ensure() {
-        if (cv) return;
-        cv = document.createElement('canvas'); cv.className = 'asm-stars'; container.appendChild(cv); ctx = cv.getContext('2d');
-        W = container.clientWidth + PADX * 2; H = container.clientHeight + PADY * 2;
-        cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.style.left = -PADX + 'px'; cv.style.top = -PADY + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      function box(el) { var o0 = pageOff(container), o1 = pageOff(el); return { x: o1[0] - o0[0] + PADX, y: o1[1] - o0[1] + PADY, w: el.offsetWidth, h: el.offsetHeight }; }
-      function targetsFor(item) {
-        var tEl = textEl(item), cs = getComputedStyle(tEl), bx = box(tEl);
-        if (spec.words) {
-          /* multi-line text: one fillText per word at that word's own laid-out position (Range rects), transform-corrected */
-          var o2 = document.createElement('canvas'); o2.width = W; o2.height = H; var g2 = o2.getContext('2d', { willReadFrequently: true }); g2.fillStyle = '#fff'; g2.textBaseline = 'alphabetic'; g2.textAlign = 'left';
-          var pr = tEl.getBoundingClientRect(), cr = container.getBoundingClientRect();
-          var ddx = (pr.left - cr.left + PADX) - bx.x, ddy = (pr.top - cr.top + PADY) - bx.y;
-          var walker = document.createTreeWalker(tEl, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement && n.parentElement.closest('.h1-glow') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), node;
-          while ((node = walker.nextNode())) {
-            var pcs = getComputedStyle(node.parentElement); g2.font = pcs.fontStyle + ' ' + pcs.fontWeight + ' ' + pcs.fontSize + ' ' + pcs.fontFamily;
-            var re = /\S+/g, mm, txt = node.nodeValue;
-            while ((mm = re.exec(txt))) { var rg = document.createRange(); rg.setStart(node, mm.index); rg.setEnd(node, mm.index + mm[0].length); var rr = rg.getBoundingClientRect(), mt = g2.measureText(mm[0]), asc = mt.fontBoundingBoxAscent || rr.height * 0.8; g2.fillText(mm[0], rr.left - cr.left + PADX - ddx, rr.top - cr.top + PADY - ddy + asc); }
-          }
-          var fs2 = parseFloat(cs.fontSize), d2 = g2.getImageData(0, 0, W, H).data, cand2 = [], st2 = fs2 > 40 ? 2 : 1;
-          for (var y2 = 0; y2 < H; y2 += st2) for (var x2 = 0; x2 < W; x2 += st2) if (d2[(y2 * W + x2) * 4 + 3] > 110) cand2.push([x2, y2]);
-          return { cand: cand2, fs: fs2 };
-        }
-        var pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0, pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
-        var ta = cs.textAlign; if (ta === 'start') ta = 'left'; if (ta === 'end') ta = 'right'; if (ta !== 'center' && ta !== 'right') ta = 'left';
-        var tx = ta === 'center' ? bx.x + pl + (bx.w - pl - pr) / 2 : ta === 'right' ? bx.x + bx.w - pr : bx.x + pl;
-        var text = finalText(tEl); if (cs.textTransform === 'uppercase') text = text.toUpperCase();
-        var o = document.createElement('canvas'); o.width = W; o.height = H; var g = o.getContext('2d', { willReadFrequently: true });
-        g.fillStyle = '#fff'; g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; g.textBaseline = 'middle'; g.textAlign = ta;
-        if ('letterSpacing' in g) g.letterSpacing = cs.letterSpacing === 'normal' ? '0px' : cs.letterSpacing;
-        g.fillText(text, tx, bx.y + pt + (bx.h - pt - pb) / 2);
-        if (spec.outline) { var ib = box(item); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.strokeRect(ib.x + 0.8, ib.y + 0.8, ib.w - 1.6, ib.h - 1.6); }
-        var fs = parseFloat(cs.fontSize), d = g.getImageData(0, 0, W, H).data, cand = [], step = fs > 40 ? 2 : 1;
-        for (var yy = 0; yy < H; yy += step) for (var xx = 0; xx < W; xx += step) if (d[(yy * W + xx) * 4 + 3] > 110) cand.push([xx, yy]);
-        return { cand: cand, fs: fs };
-      }
-      function startItem(item, idx) {
-        ensure();
-        var hid = spec.self ? item : textEl(item), t = targetsFor(item); if (!t.cand.length) { hid.classList.add('shown'); return; }
-        var NP = Math.round((spec.words ? 1000 : spec.outline ? 820 : Math.max(240, Math.min(520, Math.round(t.fs * 9)))) * PM), ps = [], szb = spec.ink ? 1.15 : 0.7 + t.fs / 70;
-        for (var i = 0; i < NP; i++) { var c = t.cand[Math.floor(Math.random() * t.cand.length)]; ps.push({ x: Math.random() * W, y: Math.random() * H, tx: c[0] + (Math.random() - 0.5), ty: c[1] + (Math.random() - 0.5), k: (0.035 + Math.random() * 0.05) * KMUL, sz: szb * (0.8 + Math.random() * 0.7), a: 0 }); }
-        groups.push({ ps: ps, t: 0, n: hid, shown: false, dead: false, delay: spec.delay + idx * STAG });
-        if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
-      }
-      function burst(item) {
-        ensure();
-        var b = box(item), ps = [];
-        for (var i = 0; i < 64; i++) { var top = Math.random() < 0.62; ps.push({ x: top ? b.x + Math.random() * b.w : b.x + b.w, y: top ? b.y : b.y + Math.random() * b.h, vx: 0.35 + Math.random() * 1.3, vy: -(0.25 + Math.random() * 0.95), sz: 1 + Math.random() * 1.3 }); }
-        groups.push({ burst: true, ps: ps, t: 0, dead: false });
-        if (!running) { running = true; last = 0; requestAnimationFrame(frame); }
-      }
-      function frame(now) {
-        if (!last) last = now; var dt = Math.min(50, now - last); last = now;
-        ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = COMP; ctx.fillStyle = 'rgb(' + COL + ')';
-        var alive = false, i, p;
-        for (var gi = 0; gi < groups.length; gi++) {
-          var gr = groups[gi]; if (gr.dead) continue; alive = true;
-          gr.t += dt;
-          if (gr.burst) {
-            var bf = 1 - gr.t / 850; if (bf <= 0) { gr.dead = true; continue; }
-            ctx.globalAlpha = bf * 0.8;
-            for (i = 0; i < gr.ps.length; i++) { p = gr.ps[i]; p.x += p.vx * dt * 0.06; p.y += p.vy * dt * 0.06; ctx.fillRect(p.x - p.sz / 2, p.y - p.sz / 2, p.sz, p.sz); }
-            ctx.globalAlpha = 1;
-            continue;
-          }
-          var T = gr.t - gr.delay; if (T < 0) continue;
-          var fade = T < T_FADE ? 1 : Math.max(0, 1 - (T - T_FADE) / T_FDUR);
-          if (T > T_SHOW && !gr.shown) { gr.shown = true; gr.n.classList.add('shown'); }
-          if (fade <= 0) { gr.dead = true; continue; }
-          var lw = 0;
-          for (i = 0; i < gr.ps.length; i++) {
-            p = gr.ps[i]; p.x += (p.tx - p.x) * p.k; p.y += (p.ty - p.y) * p.k; p.a += (1 - p.a) * 0.05;
-            if (T > T_FADE) { p.x += (p.x - W / 2) * 0.004; p.y += (p.y - H / 2) * 0.004; }
-            ctx.globalAlpha = p.a * fade * AMUL; ctx.fillRect(p.x - p.sz / 2, p.y - p.sz / 2, p.sz, p.sz);
-            if (i % 23 === 0 && T < T_LINES && lw < 24) { var q = gr.ps[(i * 7) % gr.ps.length]; ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(' + COL + ',' + (0.12 * (1 - T / T_LINES) * p.a).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); lw++; }
-          }
-          ctx.globalAlpha = 1;
-        }
-        ctx.globalCompositeOperation = 'source-over';
-        if (alive) requestAnimationFrame(frame); else { running = false; groups = []; if (cv) { cv.remove(); cv = null; } }
-      }
-      if (spec.burst) items.forEach(function (item) { item.addEventListener('mouseenter', function () { if (item.classList.contains('shown')) burst(item); }); });
-      function observe() {
-        items.forEach(function (item, idx) {
-          var io = new IntersectionObserver(function (en) {
-            if (!en[0].isIntersecting) return;
-            var r = item.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return;
-            io.disconnect(); startItem(item, idx);
-          }, { threshold: 0.5 });
-          io.observe(item);
-        });
-      }
-      if (document.readyState === 'complete') setTimeout(observe, 400); else window.addEventListener('load', function () { setTimeout(observe, 400); });
-    });
   })();
 </script>
 
@@ -4337,5 +4259,6 @@
     blocks.forEach(function (el) { io.observe(el); });
   })();
 </script>
+<script src="assets/hero-stage5.js" defer></script>
 </body>
 </html>
