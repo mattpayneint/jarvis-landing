@@ -193,7 +193,7 @@
       var z = Math.pow(Math.random(), 1.6);           // 0 far .. 1 near
       ms.push({ x: Math.random(), y: Math.random(), z: z,
         r: 5 + z * (isPhone ? 26 : 44), a: 0.05 + z * 0.16, sp: 0.004 + z * 0.014, ph: Math.random() * 6.28,
-        tint: Math.random() < 0.7 ? '224,190,128' : '255,236,205' });
+        tint: (window.HERO3D_TINT ? window.HERO3D_TINT[Math.floor(Math.random()*window.HERO3D_TINT.length)] : (Math.random() < 0.7 ? '224,190,128' : '255,236,205')) });
     }
     tasks.push(function (t) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

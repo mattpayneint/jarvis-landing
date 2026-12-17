@@ -389,7 +389,7 @@
 #heroStage{position:absolute;inset:0;transform-style:preserve-3d;z-index:0;will-change:transform;pointer-events:none}
 #heroStage .pl{position:absolute;inset:0;transform-style:flat;will-change:transform;backface-visibility:hidden}
 #heroStage .pl img{position:absolute;bottom:-5%;left:50%;width:max(110%,196vh);height:auto;transform:translateX(-47%);display:block}
-.scrim3d{position:absolute;inset:-25%;background:linear-gradient(90deg,rgba(8,18,40,.46) 0%,rgba(8,18,40,.38) 28%,rgba(8,18,40,.18) 46%,rgba(8,18,40,0) 62%)}
+.scrim3d{position:absolute;inset:-25%;background:linear-gradient(90deg,rgba(8,18,40,.36) 0%,rgba(8,18,40,.28) 28%,rgba(8,18,40,.12) 46%,rgba(8,18,40,0) 60%)}
 .mist{position:absolute;left:-20%;right:-20%;pointer-events:none}
 .mist i{position:absolute;inset:0;display:block;animation:mistdrift 38s ease-in-out infinite alternate}
 @keyframes mistdrift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
@@ -400,11 +400,49 @@
 #heroTitle3d .h1-glow{display:none}
 @media (min-width:861px){.hero #heroH1{color:transparent!important;text-shadow:none!important}.hero #heroH1 *{color:transparent!important;text-shadow:none!important}}
 .hero .hero-scrim{background:
- linear-gradient(180deg,rgba(8,18,40,.40) 0%,rgba(8,18,40,0) 18%),
+ linear-gradient(180deg,rgba(8,18,40,.30) 0%,rgba(8,18,40,0) 16%),
  linear-gradient(0deg,rgba(8,16,34,.62) 0%,rgba(8,16,34,.10) 30%,rgba(8,16,34,0) 46%)}
 @media (max-width:860px){#heroTitle3d{display:none}#top.hero{background:#4f86c9}
 #heroStage .pl img{bottom:-2%;width:235vw;transform:translateX(-56%)}
 #heroStage .pl:first-child img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%);mask-image:linear-gradient(180deg,transparent 0,#000 14%)}.hero .hero-scrim{background:linear-gradient(180deg,rgba(8,18,40,.5) 0%,rgba(8,18,40,.3) 40%,rgba(8,18,40,.08) 62%,rgba(8,16,34,.5) 100%)}}
+
+.sunrays{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.sunrays i{position:absolute;left:-40%;top:-60%;width:180%;height:200%;transform-origin:68% 38%;
+ -webkit-mask-image:radial-gradient(ellipse 62% 52% at 68% 38%,#000 0,rgba(0,0,0,.75) 35%,transparent 78%);mask-image:radial-gradient(ellipse 62% 52% at 68% 38%,#000 0,rgba(0,0,0,.75) 35%,transparent 78%);filter:blur(5px);will-change:transform,opacity}
+.sunrays .r1{background:conic-gradient(from 0deg at 68% 38%,transparent 0deg,transparent 140.1deg,rgba(255,244,214,0.32) 143.0deg,transparent 146.0deg,transparent 148.2deg,rgba(255,244,214,0.22) 151.3deg,transparent 154.4deg,transparent 153.9deg,rgba(255,244,214,0.29) 157.3deg,transparent 160.7deg,transparent 161.2deg,rgba(255,244,214,0.36) 164.8deg,transparent 168.4deg,transparent 171.7deg,rgba(255,244,214,0.42) 174.5deg,transparent 177.4deg,transparent 177.6deg,rgba(255,244,214,0.50) 180.7deg,transparent 183.8deg,transparent 185.6deg,rgba(255,244,214,0.43) 188.9deg,transparent 192.1deg,transparent 191.9deg,rgba(255,244,214,0.40) 195.1deg,transparent 198.4deg,transparent 199.3deg,rgba(255,244,214,0.50) 201.5deg,transparent 203.7deg,transparent 205.4deg,rgba(255,244,214,0.51) 208.6deg,transparent 211.8deg,transparent 214.5deg,rgba(255,244,214,0.33) 218.0deg,transparent 221.5deg,transparent 224.6deg,rgba(255,244,214,0.53) 227.4deg,transparent 230.2deg,transparent 233.7deg,rgba(255,244,214,0.24) 236.0deg,transparent 238.4deg,transparent 360deg);animation:rayA 34s ease-in-out infinite alternate,rayPulse 9s ease-in-out infinite alternate}
+.sunrays .r2{background:conic-gradient(from 0deg at 68% 38%,transparent 0deg,transparent 149.0deg,rgba(255,244,214,0.36) 152.0deg,transparent 155.0deg,transparent 156.6deg,rgba(255,244,214,0.28) 159.5deg,transparent 162.4deg,transparent 162.8deg,rgba(255,244,214,0.29) 165.7deg,transparent 168.6deg,transparent 171.7deg,rgba(255,244,214,0.21) 174.0deg,transparent 176.3deg,transparent 176.2deg,rgba(255,244,214,0.30) 179.6deg,transparent 182.9deg,transparent 182.6deg,rgba(255,244,214,0.37) 186.2deg,transparent 189.7deg,transparent 192.2deg,rgba(255,244,214,0.17) 195.2deg,transparent 198.3deg,transparent 197.9deg,rgba(255,244,214,0.15) 200.8deg,transparent 203.7deg,transparent 204.1deg,rgba(255,244,214,0.14) 206.6deg,transparent 209.2deg,transparent 210.8deg,rgba(255,244,214,0.34) 213.6deg,transparent 216.4deg,transparent 360deg);animation:rayB 52s ease-in-out infinite alternate,rayPulse 13s ease-in-out infinite alternate-reverse}
+.sunrays .glow{position:absolute;inset:0;background:radial-gradient(ellipse 38% 30% at 72% 9%,rgba(255,252,240,.85) 0,rgba(255,244,214,.42) 30%,rgba(255,236,190,.12) 62%,transparent 100%),radial-gradient(ellipse 80% 55% at 70% 14%,rgba(255,246,222,.22),transparent 70%);animation:glowBreathe 11s ease-in-out infinite alternate}
+.sunwash{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(255,250,236,.09),rgba(255,250,236,.03) 55%,transparent)}
+@keyframes rayA{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+@keyframes rayB{from{transform:rotate(2.6deg)}to{transform:rotate(-2.8deg)}}
+@keyframes rayPulse{from{opacity:.62}to{opacity:1}}
+@keyframes glowBreathe{from{opacity:.78}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sunrays i,.sunrays .glow{animation:none}}
+
+.hz{position:absolute;left:-25%;right:-25%;pointer-events:none}
+.hz i{position:absolute;inset:0;display:block;animation:mistdrift 46s ease-in-out infinite alternate}
+.hzA{top:50%;height:30%}.hzA i{background:radial-gradient(55% 50% at 28% 55%,rgba(232,244,255,.42),transparent 72%),radial-gradient(45% 50% at 80% 50%,rgba(240,248,255,.34),transparent 72%)}
+.hzB{top:60%;height:30%}.hzB i{background:radial-gradient(50% 50% at 62% 55%,rgba(236,246,255,.36),transparent 72%),radial-gradient(40% 55% at 12% 60%,rgba(232,244,255,.30),transparent 72%)}
+.hzC{top:72%;height:26%}.hzC i{background:radial-gradient(60% 55% at 40% 55%,rgba(230,243,255,.26),transparent 74%)}
+.glints{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:1;pointer-events:none;mix-blend-mode:screen;overflow:hidden;opacity:.55;
+ -webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000);mask-image:linear-gradient(180deg,transparent,#000 35%,#000)}
+.glints i{position:absolute;inset:-10% -20%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.55) 48px,transparent 53px 118px,rgba(255,252,240,.4) 121px,transparent 126px 231px),repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,0) 9px 10px);background-size:auto;animation:glintdrift 14s linear infinite;filter:blur(1.2px);transform:skewX(-35deg)}
+@keyframes glintdrift{from{transform:skewX(-35deg) translateX(0)}to{transform:skewX(-35deg) translateX(-231px)}}
+
+/* ---- charcoal foil type (Matt 12/16): bright dark charcoal with metallic highlights, mirrors .foil gold ---- */
+.cfoil,#heroTitle3d,.hero .kicker .foil{background-image:linear-gradient(135deg,#14171b 0%,#2a3038 14%,#59626d 27%,#20252b 40%,#0d0f12 54%,#343b44 68%,#67717c 80%,#1d2126 92%,#14171b 100%)!important;background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:cfsheen 16s ease-in-out infinite alternate}
+@keyframes cfsheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+#heroTitle3d{animation:rise 1.4s var(--ease) .5s forwards,cfsheen 16s ease-in-out infinite alternate!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 3px 20px rgba(255,255,255,.45))}
+#heroTitle3d .foil,#heroTitle3d span[class*=foil]{-webkit-text-fill-color:transparent}
+.hero .kicker::before{background:linear-gradient(90deg,#14171b,#8a929c)!important}
+.hero .hero-actions .btn{color:#14171b!important;border-color:#14171b!important;background:rgba(255,255,255,.28)!important;text-shadow:none}
+.hero .hero-actions .quiet-link{color:#14171b!important;text-shadow:0 1px 10px rgba(255,255,255,.6)}
+.hero .sub{color:#161a1f!important;font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.65)!important}
+.scrim3d{background:linear-gradient(90deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.26) 30%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 64%)!important}
+@media (max-width:860px){
+ .hero #heroH1{background-image:linear-gradient(135deg,#14171b 0%,#2a3038 14%,#59626d 27%,#20252b 40%,#0d0f12 54%,#343b44 68%,#67717c 80%,#1d2126 92%,#14171b 100%)!important;background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 14px rgba(255,255,255,.4))}
+ .hero .hero-scrim{background:linear-gradient(180deg,rgba(8,18,40,.34) 0%,rgba(255,255,255,.10) 18%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 62%,rgba(8,16,34,.5) 100%)!important}
+}
 </style>
 </head>
 <body>
@@ -1601,10 +1639,16 @@
     <div class="pl" data-z="-470" data-par="0.14"><div class="scrim3d"></div></div>
     <div class="pl" data-z="-420" data-par="0.2"><h2 id="heroTitle3d" aria-hidden="true"></h2></div>
     <div class="pl" data-z="-300" data-par="0.34"><picture><source media="(max-width: 860px)" srcset="assets/l-far-m.webp"><img decoding="async" src="assets/l-far.webp" alt=""></picture></div>
+    <div class="pl hz hzA" data-z="-235" data-par="0.46"><i></i></div>
     <div class="pl" data-z="-170" data-par="0.6"><picture><source media="(max-width: 860px)" srcset="assets/l-mid-m.webp"><img decoding="async" src="assets/l-mid.webp" alt=""></picture></div>
+    <div class="pl hz hzB" data-z="-115" data-par="0.75"><i></i></div>
     <div class="pl" data-z="-60" data-par="0.9"><picture><source media="(max-width: 860px)" srcset="assets/l-near-m.webp"><img decoding="async" src="assets/l-near.webp" alt=""></picture></div>
+    <div class="pl hz hzC" data-z="0" data-par="1.1"><i></i></div>
     <div class="pl" data-z="60" data-par="1.35"><picture><source media="(max-width: 860px)" srcset="assets/l-water-m.webp"><img decoding="async" src="assets/l-water.webp" alt=""></picture></div>
     </div>
+  <div class="sunrays" aria-hidden="true"><i class="r1"></i><i class="r2"></i><b class="glow"></b></div>
+  <div class="glints" aria-hidden="true"><i></i></div>
+  <div class="sunwash" aria-hidden="true"></div>
   <div class="hero-scrim"></div>
   <div class="hero-plane hero-plane--frame" data-depth="1.5" aria-hidden="true">
     <span class="hero-frame-corner tl"></span>
@@ -4362,6 +4406,7 @@
     blocks.forEach(function (el) { io.observe(el); });
   })();
 </script>
+<script>window.HERO3D_TINT=["255,255,255","236,246,255","255,246,222"];</script>
 <script src="assets/hero-stage.js" defer></script>
 <script src="assets/hero-3d.js" defer></script>
 </body>
