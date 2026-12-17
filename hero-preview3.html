@@ -400,7 +400,7 @@
 #heroTitle3d .h1-glow{display:none}
 @media (min-width:861px){.hero #heroH1{color:transparent!important;text-shadow:none!important}.hero #heroH1 *{color:transparent!important;text-shadow:none!important}}
 .hero .hero-scrim{background:
- linear-gradient(180deg,rgba(8,18,40,.30) 0%,rgba(8,18,40,0) 16%),
+ linear-gradient(180deg,rgba(34,22,6,.24) 0%,rgba(34,22,6,0) 15%),
  linear-gradient(0deg,rgba(8,16,34,.62) 0%,rgba(8,16,34,.10) 30%,rgba(8,16,34,0) 46%)}
 @media (max-width:860px){#heroTitle3d{display:none}#top.hero{background:#4f86c9}
 #heroStage .pl img{bottom:-2%;width:235vw;transform:translateX(-56%)}
@@ -430,17 +430,18 @@
 @keyframes glintdrift{from{transform:skewX(-35deg) translateX(0)}to{transform:skewX(-35deg) translateX(-231px)}}
 
 /* ---- charcoal foil type (Matt 12/16): bright dark charcoal with metallic highlights, mirrors .foil gold ---- */
-.cfoil,#heroTitle3d,.hero .kicker .foil{background-image:linear-gradient(135deg,#14171b 0%,#2a3038 14%,#59626d 27%,#20252b 40%,#0d0f12 54%,#343b44 68%,#67717c 80%,#1d2126 92%,#14171b 100%)!important;background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:cfsheen 16s ease-in-out infinite alternate}
+.cfoil,#heroTitle3d,.hero .kicker .foil{background-image:linear-gradient(135deg,#040506 0%,#14171b 11%,#07080a 21%,#9aa4b0 29%,#1a1e24 35%,#050608 47%,#0a0c0f 59%,#87919d 67%,#15181d 73%,#040506 85%,#232a32 93%,#050608 100%)!important;background-size:280% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:cfsheen 16s ease-in-out infinite alternate}
 @keyframes cfsheen{from{background-position:0% 50%}to{background-position:100% 50%}}
 #heroTitle3d{animation:rise 1.4s var(--ease) .5s forwards,cfsheen 16s ease-in-out infinite alternate!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 3px 20px rgba(255,255,255,.45))}
 #heroTitle3d .foil,#heroTitle3d span[class*=foil]{-webkit-text-fill-color:transparent}
 .hero .kicker::before{background:linear-gradient(90deg,#14171b,#8a929c)!important}
-.hero .hero-actions .btn{color:#14171b!important;border-color:#14171b!important;background:rgba(255,255,255,.28)!important;text-shadow:none}
-.hero .hero-actions .quiet-link{color:#14171b!important;text-shadow:0 1px 10px rgba(255,255,255,.6)}
+.hero .hero-actions .btn{color:#1a1206!important;font-weight:700;border:1px solid #fff3d4!important;background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%)!important;background-size:200% auto!important;box-shadow:0 0 0 1px rgba(94,68,32,.6),0 8px 26px rgba(20,12,2,.38),0 0 22px rgba(255,208,112,.45);text-shadow:0 1px 0 rgba(255,243,212,.6)}
+.hero .hero-actions .quiet-link{color:#fff3d4!important;font-weight:600;padding:14px 20px;background:rgba(16,10,3,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:3px;box-shadow:inset 0 -2px 0 rgba(232,195,131,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .hero .sub{color:#161a1f!important;font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.65)!important}
 .scrim3d{background:linear-gradient(90deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.26) 30%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 64%)!important}
 @media (max-width:860px){
- .hero #heroH1{background-image:linear-gradient(135deg,#14171b 0%,#2a3038 14%,#59626d 27%,#20252b 40%,#0d0f12 54%,#343b44 68%,#67717c 80%,#1d2126 92%,#14171b 100%)!important;background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 14px rgba(255,255,255,.4))}
+ .hero #heroH1{background-image:linear-gradient(112deg,#020203 0%,#08090b 14%,#020203 22%,#050608 25.3%,#9aa5b1 26%,#050608 26.7%,#020203 40%,#07080a 52%,#050608 59.3%,#8f9aa6 60%,#050608 60.7%,#020203 74%,#06070a 86.3%,#a3aebb 87%,#020203 87.7%,#020203 100%)!important;background-size:260% auto!important}
+ .hero #heroH1{background-image:linear-gradient(135deg,#040506 0%,#14171b 11%,#07080a 21%,#9aa4b0 29%,#1a1e24 35%,#050608 47%,#0a0c0f 59%,#87919d 67%,#15181d 73%,#040506 85%,#232a32 93%,#050608 100%)!important;background-size:280% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 14px rgba(255,255,255,.4))}
  .hero .hero-scrim{background:linear-gradient(180deg,rgba(8,18,40,.34) 0%,rgba(255,255,255,.10) 18%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 62%,rgba(8,16,34,.5) 100%)!important}
 }
 
@@ -449,6 +450,30 @@
 .flare{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
 .flare i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.38),rgba(255,210,130,.12) 45%,transparent 70%);animation:glowBreathe 8s ease-in-out infinite alternate}
 .flare .f1{left:56%;top:34%;width:150px;height:150px}.flare .f2{left:46%;top:48%;width:90px;height:90px;animation-delay:-3s}.flare .f3{left:36%;top:60%;width:210px;height:210px;opacity:.7;animation-delay:-5s}
+
+/* gold foil restored (Matt 12/16): kicker + sub line */
+.hero .kicker span.foil{background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:none!important;filter:drop-shadow(0 1px 2px rgba(20,12,2,.7))}
+.hero .kicker::before{background:linear-gradient(90deg,var(--brass,#a67c3d),var(--brass-soft,#d4af6a))!important}
+.hero .kicker,.hero .sub{position:relative}
+
+
+/* sunshine-yellow grade: golden hue on the sky + hint of dusk glow, clouds stay visible */
+.sungrade{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;background:linear-gradient(180deg,rgba(255,206,96,.62) 0%,rgba(255,198,90,.56) 38%,rgba(255,184,82,.34) 60%,rgba(255,180,80,0) 80%)}
+.sunhaze{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 95% 38% at 55% 60%,rgba(255,186,86,.30),transparent 72%),linear-gradient(180deg,rgba(255,222,130,.10),transparent 50%)}
+
+/* frosted dark plates so the gold foil pops (like the original dark-scrim look) */
+.hero .kicker{display:flex;width:fit-content;padding:11px 24px 11px 0;background:linear-gradient(90deg,rgba(18,12,4,.0),rgba(18,12,4,.62) 18%,rgba(18,12,4,.62) 88%,rgba(18,12,4,0));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.hero .sub{width:fit-content;padding:16px 26px;border-radius:3px;background:rgba(16,10,3,.68)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 2px 0 0 rgba(232,195,131,.9),0 10px 40px rgba(10,6,0,.3);color:#f3d38c!important;-webkit-text-fill-color:initial!important;filter:none!important;font-weight:600}
+
+
+/* very dark, very shiny black headline: tight bright specular streaks on a near-black base */
+#heroTitle3d{background-image:linear-gradient(112deg,#020203 0%,#08090b 14%,#020203 22%,#050608 25.3%,#9aa5b1 26%,#050608 26.7%,#020203 40%,#07080a 52%,#050608 59.3%,#8f9aa6 60%,#050608 60.7%,#020203 74%,#06070a 86.3%,#a3aebb 87%,#020203 87.7%,#020203 100%)!important;background-size:260% auto!important}
+#heroTitle3d{filter:drop-shadow(0 1px 0 rgba(255,255,255,.7)) drop-shadow(0 2px 3px rgba(255,255,255,.35)) drop-shadow(0 6px 22px rgba(255,236,190,.55))!important}
+/* MPC logo: brighter ring, glow, real foil letters */
+.mark{background:rgba(14,10,4,.82)!important;border:2px solid #e8c383!important;box-shadow:0 0 0 1px rgba(255,243,212,.35),0 0 22px rgba(255,208,112,.65),inset 0 0 12px rgba(255,208,112,.25)!important;color:transparent!important}
+.mark .foil,.mark{background-clip:padding-box}
+.mark .foil{background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 6px rgba(255,214,130,.7));font-weight:600}
+.hero .sub .subtxt{background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(10,6,0,.8))}
 </style>
 </head>
 <body>
@@ -1654,6 +1679,7 @@
     </div>
   <div class="sunrays" aria-hidden="true"><i class="r1"></i><i class="r2"></i><b class="glow"></b></div>
   <div class="glints" aria-hidden="true"><i></i></div>
+  <div class="sunhaze" aria-hidden="true"></div>
   <div class="goldlight" aria-hidden="true"></div>
   <div class="goldbloom" aria-hidden="true"></div>
   <div class="flare" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i></div>
@@ -1666,7 +1692,7 @@
   <div class="hero-content">
     <div class="kicker"><span class="foil">Matthew Payne Consulting</span></div>
     <h1 id="heroH1">High Net Worth &amp; Ultra High Net Worth Client &amp; Investor Growth</h1>
-    <p class="sub">Twenty years helping finance and business professionals build practices around the clients and investors everyone else is chasing.</p>
+    <p class="sub"><span class="subtxt">Twenty years helping finance and business professionals build practices around the clients and investors everyone else is chasing.</span></p>
     <div class="hero-actions">
       <a class="btn" href="#contact">Schedule A Call</a>
       <a class="quiet-link" href="#capital">Raising capital?</a>
