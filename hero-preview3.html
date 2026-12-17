@@ -436,7 +436,7 @@
 #heroTitle3d .foil,#heroTitle3d span[class*=foil]{-webkit-text-fill-color:transparent}
 .hero .kicker::before{background:linear-gradient(90deg,#14171b,#8a929c)!important}
 .hero .hero-actions .btn{color:#1a1206!important;font-weight:700;border:1px solid #fff3d4!important;background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%)!important;background-size:200% auto!important;box-shadow:0 0 0 1px rgba(94,68,32,.6),0 8px 26px rgba(20,12,2,.38),0 0 22px rgba(255,208,112,.45);text-shadow:0 1px 0 rgba(255,243,212,.6)}
-.hero .hero-actions .quiet-link{color:#fff3d4!important;font-weight:600;padding:14px 20px;background:rgba(16,10,3,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:3px;box-shadow:inset 0 -2px 0 rgba(232,195,131,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.hero .hero-actions .quiet-link{color:#fff8e6!important;font-weight:700;text-shadow:0 1px 2px rgba(12,8,2,.9),0 0 14px rgba(12,8,2,.7);border-bottom:1px solid rgba(232,195,131,.9);padding-bottom:4px;background:none!important;box-shadow:none!important}
 .hero .sub{color:#161a1f!important;font-weight:500;text-shadow:0 1px 14px rgba(255,255,255,.65)!important}
 .scrim3d{background:linear-gradient(90deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.26) 30%,rgba(255,255,255,.10) 48%,rgba(255,255,255,0) 64%)!important}
 @media (max-width:860px){
@@ -445,14 +445,14 @@
  .hero .hero-scrim{background:linear-gradient(180deg,rgba(8,18,40,.34) 0%,rgba(255,255,255,.10) 18%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 62%,rgba(8,16,34,.5) 100%)!important}
 }
 
-.goldlight{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(ellipse 70% 60% at 72% 62%,rgba(255,200,110,.75),rgba(255,190,100,.28) 45%,transparent 75%);animation:glowBreathe 12s ease-in-out infinite alternate}
-.goldbloom{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 55% 45% at 72% 20%,rgba(255,205,120,.26),transparent 72%),linear-gradient(200deg,rgba(255,214,140,.14),transparent 45%)}
+.goldlight{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(ellipse 70% 60% at 72% 62%,rgba(255,200,110,.42),rgba(255,190,100,.14) 45%,transparent 75%);animation:glowBreathe 12s ease-in-out infinite alternate}
+.goldbloom{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 55% 45% at 72% 20%,rgba(255,205,120,.20),transparent 72%),linear-gradient(200deg,rgba(255,214,140,.07),transparent 45%)}
 .flare{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
 .flare i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.38),rgba(255,210,130,.12) 45%,transparent 70%);animation:glowBreathe 8s ease-in-out infinite alternate}
 .flare .f1{left:56%;top:34%;width:150px;height:150px}.flare .f2{left:46%;top:48%;width:90px;height:90px;animation-delay:-3s}.flare .f3{left:36%;top:60%;width:210px;height:210px;opacity:.7;animation-delay:-5s}
 
 /* gold foil restored (Matt 12/16): kicker + sub line */
-.hero .kicker span.foil{background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:none!important;filter:drop-shadow(0 1px 2px rgba(20,12,2,.7))}
+.hero .kicker span.foil{filter:drop-shadow(0 1px 0 rgba(26,16,4,.95)) drop-shadow(0 0 7px rgba(26,16,4,.65))!important;background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:none!important;filter:drop-shadow(0 1px 2px rgba(20,12,2,.7))}
 .hero .kicker::before{background:linear-gradient(90deg,var(--brass,#a67c3d),var(--brass-soft,#d4af6a))!important}
 .hero .kicker,.hero .sub{position:relative}
 
@@ -461,9 +461,8 @@
 .sungrade{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:color;background:linear-gradient(180deg,rgba(255,206,96,.62) 0%,rgba(255,198,90,.56) 38%,rgba(255,184,82,.34) 60%,rgba(255,180,80,0) 80%)}
 .sunhaze{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 95% 38% at 55% 60%,rgba(255,186,86,.30),transparent 72%),linear-gradient(180deg,rgba(255,222,130,.10),transparent 50%)}
 
-/* frosted dark plates so the gold foil pops (like the original dark-scrim look) */
-.hero .kicker{display:flex;width:fit-content;padding:11px 24px 11px 0;background:linear-gradient(90deg,rgba(18,12,4,.0),rgba(18,12,4,.62) 18%,rgba(18,12,4,.62) 88%,rgba(18,12,4,0));-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-.hero .sub{width:fit-content;padding:16px 26px;border-radius:3px;background:rgba(16,10,3,.68)!important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);box-shadow:inset 2px 0 0 rgba(232,195,131,.9),0 10px 40px rgba(10,6,0,.3);color:#f3d38c!important;-webkit-text-fill-color:initial!important;filter:none!important;font-weight:600}
+
+
 
 
 /* very dark, very shiny black headline: tight bright specular streaks on a near-black base */
@@ -473,7 +472,7 @@
 .mark{background:rgba(14,10,4,.82)!important;border:2px solid #e8c383!important;box-shadow:0 0 0 1px rgba(255,243,212,.35),0 0 22px rgba(255,208,112,.65),inset 0 0 12px rgba(255,208,112,.25)!important;color:transparent!important}
 .mark .foil,.mark{background-clip:padding-box}
 .mark .foil{background-image:linear-gradient(135deg,#5e4420 0%,#d4af6a 16%,#fff3d4 30%,#c99a4f 45%,#6b4f26 58%,#e8c383 72%,#fff3d4 85%,#a67c3d 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 6px rgba(255,214,130,.7));font-weight:600}
-.hero .sub .subtxt{background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(10,6,0,.8))}
+.hero .sub .subtxt{filter:drop-shadow(0 1px 0 rgba(26,16,4,.95)) drop-shadow(0 0 8px rgba(26,16,4,.7))!important;background-image:linear-gradient(135deg,#c9994d 0%,#f6dca0 14%,#fff6dc 28%,#e3bd72 42%,#b88a3f 54%,#f3d38c 68%,#fff6dc 82%,#d4af6a 100%);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 </style>
 </head>
 <body>
