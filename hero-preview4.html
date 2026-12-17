@@ -1622,6 +1622,14 @@
 
 /* v6: sub line bright white */
 .hero .sub .subtxt{background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#fff!important;-webkit-text-fill-color:#fff!important;filter:none!important;font-weight:600;text-shadow:0 1px 10px rgba(10,14,22,.45)!important}
+
+/* v7: deep black high-gloss headline */
+#heroTitle3d{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 16%,rgba(255,255,255,.55) 27%,rgba(255,255,255,0) 40%),linear-gradient(115deg,#000 0%,#050506 20%,#2b3138 30%,#030304 40%,#000 55%,#262c33 66%,#020203 76%,#000 100%)!important;background-size:100% 1lh,260% auto!important;background-repeat:repeat-y,repeat!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 8px rgba(255,255,255,.5))!important}
+@media (max-width:860px){#heroH1{background-image:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 16%,rgba(255,255,255,.55) 27%,rgba(255,255,255,0) 40%),linear-gradient(115deg,#000 0%,#050506 20%,#2b3138 30%,#030304 40%,#000 55%,#262c33 66%,#020203 76%,#000 100%)!important;background-size:100% 1lh,260% auto!important;background-repeat:repeat-y,repeat!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 0 10px rgba(255,255,255,.55))!important}}
+
+/* v8: keep light overlays off the headline so the black stays deep */
+.sunhaze,.sunwash,.sunrays,.goldlight,.goldbloom,.flare,#heroStage .hz{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 70%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 70%)}
+@media (max-width:860px){.sunhaze,.sunwash,.sunrays,.goldlight,.goldbloom,.flare,#heroStage .hz{-webkit-mask-image:none;mask-image:none}}
 </style>
 
 <nav id="nav">
