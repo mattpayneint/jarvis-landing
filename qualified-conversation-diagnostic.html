@@ -631,7 +631,7 @@ fbq('track', 'PageView');
     { key: "prequalification", label: "Prequalification", q: "Do people from it usually already fit your target profile?" },
     { key: "capacity", label: "Capacity", q: "Could it 3x without breaking your time or the relationship?" }
   ];
-  var WEBHOOK = "https://mattpayneint.app.n8n.cloud/webhook/qualified-conversation-diagnostic";
+  var WEBHOOK = "https://n8n.matthewpayneconsulting.com/webhook/qualified-conversation-diagnostic";
 
   var CALENDLY_LINKS = {
     "Advisor": "https://calendly.com/matthewpayneconsulting/advisor-strategy-call",
@@ -660,7 +660,7 @@ fbq('track', 'PageView');
   // Meta's dynamic destination-URL param ?adid={{ad.id}} the same way -- once real Meta ads
   // launch, each ad's destination URL will append this param so a click can be traced all
   // the way to a Keap contact record, not just to a booked Calendly call.
-  var OPTIN_WEBHOOK = "https://mattpayneint.app.n8n.cloud/webhook/qualified-conversation-diagnostic-optin";
+  var OPTIN_WEBHOOK = "https://n8n.matthewpayneconsulting.com/webhook/qualified-conversation-diagnostic-optin";
   var optinParams = new URLSearchParams(window.location.search);
   var optinVideoSource = optinParams.get("src") || "unknown";
   var optinCtaPosition = optinParams.get("cta") || "unknown";
