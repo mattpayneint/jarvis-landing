@@ -414,6 +414,23 @@ fbq('track', 'PageView');
 <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
 <script src="https://assets.calendly.com/assets/external/widget.js"></script>
 <script src="assets/cal-source.js"></script>
+<style>
+/* depth pass: soft light, layered panels, section seams. Presentation only. */
+.chapter{z-index:1;box-shadow:0 -22px 44px -26px rgba(36,31,23,.30)}
+.chapter.deep{background:radial-gradient(110% 45% at 85% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 60%),radial-gradient(95% 55% at 0% 100%,rgba(31,66,48,.14),rgba(31,66,48,0) 70%),linear-gradient(180deg,#F5F0E4 0%,#E6DDC8 100%)}
+.chapter.light{background:radial-gradient(85% 45% at 8% 0%,#fff,rgba(255,255,255,0) 60%),radial-gradient(95% 55% at 100% 100%,rgba(154,123,63,.15),rgba(154,123,63,0) 70%),linear-gradient(180deg,#FCFAF4 0%,#EFE8D8 100%)}
+.room>div:not(.rail){background:linear-gradient(162deg,#FFFFFF 0%,#FDFBF5 55%,#F6F1E3 100%);padding:44px 44px 30px;border:1px solid rgba(214,204,181,.55);border-top:2px solid rgba(194,164,104,.75);box-shadow:var(--shadow-lift),inset 0 1px 0 #fff}
+.src-check{transition:background .25s}
+.toggle{background-image:linear-gradient(180deg,#fff,#F7F3E8);box-shadow:0 1px 2px rgba(36,31,23,.07),0 8px 18px -12px rgba(36,31,23,.30)}
+.toggle[aria-pressed="true"]{background-image:linear-gradient(160deg,#2F4F3F,#1F3A2D);color:#F7F2E8}
+.toggle[aria-pressed="true"] .q{color:#E4DCC8}
+@media (max-width:860px){.room>div:not(.rail){padding:26px 18px 14px}.room,.room.flip{padding:0 14px}}
+.defn p.not-line{background:linear-gradient(160deg,#2F5241,#14261D);color:#EFE9DA;padding:18px 22px;border-radius:6px;border-right:5px solid #9A7B3F;box-shadow:0 14px 28px -14px rgba(20,38,29,.7)}
+.defn p.not-line strong{color:#E9CD90}
+.defn p.not-line{border:1px solid #B8924F;border-right:6px solid #C9A35C;box-shadow:0 4px 0 #8C6A2E,0 18px 30px -14px rgba(60,42,10,.6)}
+.room>div:not(.rail){border-top:3px solid;border-image:linear-gradient(90deg,#8C6A2E,#E9CD90 40%,#B8924F 70%,#F3DCA0) 1;border-image-width:3px 0 0 0}
+.chapter.deep,.chapter.light{border-top:1px solid rgba(194,164,104,.55)}
+</style>
 </head>
 <body>
 
