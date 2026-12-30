@@ -520,8 +520,8 @@ fbq('track', 'PageView');
     <div class="room">
       <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-watch-600.avif 600w, assets/qcd/rail-watch-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-watch-600.webp 600w, assets/qcd/rail-watch-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-watch-900.jpg" srcset="assets/qcd/rail-watch-600.jpg 600w, assets/qcd/rail-watch-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap">03</span></figure></div>
       <div>
-        <div class="chead reveal"><span class="num">03</span><h2>The Source Audit</h2></div>
-        <p class="hint reveal" style="margin:0 0 26px; font-size:15px; color:var(--ink-soft); max-width:40em;">Check every source that produced a qualified conversation in the last 30 days. For each, answer the four questions that appear beneath it.</p>
+        <div class="chead reveal"><span class="num">03</span><h2>Your Main Source</h2></div>
+        <p class="hint reveal" style="margin:0 0 26px; font-size:15px; color:var(--ink-soft); max-width:40em;">Tap the one source that brings you the most. Then four quick yes answers, only where true.</p>
         <div class="sources reveal" id="sources"></div>
         <input type="text" id="other-name" placeholder="What is it?">
       </div>
@@ -532,11 +532,11 @@ fbq('track', 'PageView');
     <div class="room flip">
       <div class="rail reveal"><figure><div class="frame"><picture><source type="image/avif" srcset="assets/qcd/rail-pen-600.avif 600w, assets/qcd/rail-pen-900.avif 900w" sizes="(max-width: 860px) 92vw, 34vw"><source type="image/webp" srcset="assets/qcd/rail-pen-600.webp 600w, assets/qcd/rail-pen-900.webp 900w" sizes="(max-width: 860px) 92vw, 34vw"><img src="assets/qcd/rail-pen-900.jpg" srcset="assets/qcd/rail-pen-600.jpg 600w, assets/qcd/rail-pen-900.jpg 900w" sizes="(max-width: 860px) 92vw, 34vw" alt="" width="900" height="1206" loading="lazy" decoding="async"></picture></div><span class="cap">04</span></figure></div>
       <div>
-        <div class="chead reveal"><span class="num">04</span><h2>Where Your Best Clients Actually Came From</h2></div>
+        <div class="chead reveal"><span class="num">04</span><h2>Your Best Clients <em>(optional)</em></h2></div>
         <div class="field reveal">
           <label for="best-clients">Think of your three or four best clients, the ones you'd clone if you could</label>
-          <textarea id="best-clients" name="best_client_source" maxlength="500" placeholder="e.g. Two came through one CPA I've known for years, one from a client referral. Ideally I'd want more coming from relationships I start myself instead of waiting on introductions." required></textarea>
-          <p class="hint">Where did each of them actually come from? And if you could choose, where would you want the next ones to come from? A sentence or two on each is plenty.</p>
+          <textarea id="best-clients" name="best_client_source" maxlength="500" placeholder="e.g. Two came through one CPA I've known for years, one from a client referral. Ideally I'd want more coming from relationships I start myself instead of waiting on introductions."></textarea>
+          <p class="hint">Skip this if you are short on time. Where did each of them actually come from? And if you could choose, where would you want the next ones to come from? A sentence or two on each is plenty.</p>
         </div>
       </div>
     </div>
@@ -690,6 +690,10 @@ fbq('track', 'PageView');
   // the call). ?short=1 forces it for testing; ?short=0 forces the full form.
   var shortParam = optinParams.get("short");
   window.MPC_SHORT_FORM = shortParam === "1" || (shortParam !== "0" && optinAdId !== "unknown");
+  if (!window.MPC_SHORT_FORM) {
+    var h1 = document.querySelector("h1.stagger");
+    if (h1) h1.innerHTML = h1.innerHTML.replace("Worth Clients,", "Worth Investors and Clients,").replace(/>Clients,</, ">Investors and Clients,<");
+  }
   if (window.MPC_SHORT_FORM) {
     ["sec-sources", "sec-best"].forEach(function (id) {
       var el = document.getElementById(id);
@@ -1090,6 +1094,8 @@ fbq('track', 'PageView');
     });
 
     cb.addEventListener("change", function () {
+      // One main source only (Matt, 2026-12-30, shorter long form).
+      if (cb.checked) sourcesEl.querySelectorAll("input[type=checkbox]").forEach(function (o) { if (o !== cb && o.checked) { o.checked = false; o.dispatchEvent(new Event("change")); } });
       grid.classList.toggle("open", cb.checked);
       if (name === "Other") otherNameEl.classList.toggle("open", cb.checked);
     });
@@ -1145,8 +1151,7 @@ fbq('track', 'PageView');
     if (!email || email.indexOf("@") === -1) problems.push("Enter a valid email.");
     if (!practiceType) problems.push("Select which describes you.");
     if (qcRaw === "" || isNaN(qcRaw) || Number(qcRaw) < 0) problems.push("Enter how many qualified conversations you had in the last 30 days.");
-    if (!bestClients && !window.MPC_SHORT_FORM) problems.push("Tell us where your best clients actually came from.");
-    // Backend requires best_client_source; the short ad form never asks it.
+        // Backend requires best_client_source; the short ad form never asks it.
     if (!bestClients && window.MPC_SHORT_FORM) bestClients = "Not asked (short ad form)";
     if (!obstacle) problems.push("Tell us the biggest obstacle in your way right now.");
 
@@ -1166,7 +1171,9 @@ fbq('track', 'PageView');
       });
       sources.push(entry);
     });
-    if (sources.length === 0 && !window.MPC_SHORT_FORM) problems.push("Check at least one source you currently use.");
+    if (sources.length === 0 && !window.MPC_SHORT_FORM) problems.push("Tap the source that brings you the most.");
+    // The written box is optional; the backend still wants a value, so send the main source.
+    if (!bestClients) bestClients = "No written answer. Their main source is " + (sources[0] ? sources[0].name : "not given") + ".";
 
     if (problems.length) { showErrors(problems); return; }
 
