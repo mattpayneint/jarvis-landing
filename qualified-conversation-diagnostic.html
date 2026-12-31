@@ -431,7 +431,15 @@ fbq('track', 'PageView');
 .room>div:not(.rail){border-top:3px solid;border-image:linear-gradient(90deg,#8C6A2E,#E9CD90 40%,#B8924F 70%,#F3DCA0) 1;border-image-width:3px 0 0 0}
 .chapter.deep,.chapter.light{border-top:1px solid rgba(194,164,104,.55)}
 </style>
-</head>
+<style>/* report dress-up: matches the report email */
+.doc-photo{display:block;width:calc(100% + 156px);margin:34px -78px;aspect-ratio:16/8;object-fit:cover;border-top:3px solid #B8924F;border-bottom:3px solid #B8924F}
+.doc-photo.top{margin-top:0;aspect-ratio:3/2}
+.doc-score{display:flex;align-items:center;gap:24px;margin:0 0 34px;padding:20px 26px;border-radius:8px;background:linear-gradient(160deg,#FFFDF7,#F3EBD6);border:1px solid #C9A35C;border-right:6px solid #C9A35C;box-shadow:0 4px 0 #8C6A2E,0 18px 30px -14px rgba(60,42,10,.6)}
+.doc-score b{font-family:var(--serif);font-weight:400;font-size:62px;line-height:1;color:#9A7B3F}
+.doc-score span{display:block;font-family:var(--serif);font-size:18px;color:#241F17;line-height:1.4}
+.doc-score em{display:block;font-style:normal;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+@media(max-width:700px){.doc-photo{width:calc(100% + 48px);margin:28px -24px}.doc-photo.top{margin-top:0}}
+</style></head>
 <body>
 
 <!-- MPC medallion (existing mark: ring + MPC letterforms outlined to paths so it renders identically on Android, which has no Didot) -->
@@ -595,15 +603,18 @@ fbq('track', 'PageView');
   <div class="desk">
     <div class="doc-page">
       <span class="doc-edge"></span>
-      <div class="doc-letterhead doc-lh"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#mpc-medal"/></svg><div><div class="n">Matthew Payne Consulting</div><div class="t foil-ink">High Net Worth Investors &amp; Clients</div></div></div>
+      <div class="doc-letterhead doc-lh"><svg viewBox="0 0 400 400" aria-hidden="true"><use href="#mpc-medal"/><defs><linearGradient id="goldring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C6A2E"/><stop offset=".3" stop-color="#D4AF6A"/><stop offset=".55" stop-color="#A67C3D"/><stop offset=".8" stop-color="#C9A35C"/><stop offset="1" stop-color="#8C6A2E"/></linearGradient></defs><circle cx="200" cy="200" r="185" fill="none" stroke="url(#goldring)" stroke-width="11"/></svg><div><div class="n">Matthew Payne Consulting</div><div class="t foil-ink">High Net Worth Investors &amp; Clients</div></div></div>
+      <img class="doc-photo top" src="assets/email/diag-golf-green.jpg" alt="" width="1200" height="800">
       <div class="doc-header">
         <span class="doc-watermark" id="doc-watermark" aria-hidden="true"></span>
         <div class="doc-kicker" id="report-for">Prepared For</div>
         <h2 class="doc-title">Your Qualified Conversation Diagnostic</h2>
       </div>
       <div class="doc-rule"></div>
+      <div class="doc-score" id="doc-score" hidden></div>
       <div class="report-body" id="report-body"></div>
       <div class="report-sign"><span class="sig">Matt</span><svg viewBox="0 0 220 30" aria-hidden="true"><path d="M 4 22 C 40 10, 70 26, 105 16 C 140 6, 160 20, 216 10"/></svg></div>
+      <img class="doc-photo" src="assets/email/diag-close.jpg" alt="" width="1200" height="800">
       <div id="report-cta"></div>
       <div class="doc-folio"><span>Qualified Conversation Diagnostic</span><span>Matthew Payne Consulting &middot; matthewpayneconsulting.com</span><span>Private</span></div>
     </div>
@@ -1378,5 +1389,10 @@ fbq('track', 'PageView');
 })();
 
 </script>
-</body>
+<script>/* fill the score panel once the report text lands */
+(function(){var b=document.getElementById("report-body"),p=document.getElementById("doc-score");if(!b||!p)return;
+new MutationObserver(function(){var v=(document.getElementById("qc")||{}).value;if(v===""||v==null||!b.textContent.trim())return;var n=Math.max(0,parseInt(v,10)||0);
+var band=n>=25?["Green","#3F7A52"]:n>=6?["Yellow","#8C6A2E"]:["Red","#9C5A4A"];
+p.innerHTML="<b>"+n+"</b><div><span>qualified conversations in the last 30 days</span><em style='color:"+band[1]+"'>&#9679; "+band[0]+" band</em></div>";p.hidden=false;}).observe(b,{childList:true});})();
+</script></body>
 </html>
