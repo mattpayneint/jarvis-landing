@@ -39,4 +39,5 @@ a.onpause=()=>p.setAttribute('d','M7 4v16l13-8z');
 a.ontimeupdate=()=>{const x=a.currentTime/a.duration||0;bars.forEach((e,i)=>e.classList.toggle('on',i<x*bars.length));t.textContent=f(a.currentTime||a.duration)};
 a.onended=()=>{a.currentTime=0;t.textContent=f(a.duration)};
 w.onclick=e=>{const r=w.getBoundingClientRect();if(a.duration){a.currentTime=(e.clientX-r.left)/r.width*a.duration;a.play()}};
-</script></body></html>
+</script><footer style="text-align:center;padding:24px 16px"><div class="mpc-legal" style="font-size:12px;line-height:1.6;opacity:.75;margin-top:10px"><a href="/privacy-policy.html" style="color:inherit">Privacy Policy</a> · <a href="/terms.html" style="color:inherit">Terms of Use</a><br>© 2027 Matthew Payne Consulting. General business information, not financial, investment or legal advice. Results vary and nothing is guaranteed. Not affiliated with or endorsed by Facebook or Meta.</div></footer>
+</body></html>
